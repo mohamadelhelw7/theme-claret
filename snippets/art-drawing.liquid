@@ -1,0 +1,124 @@
+{% doc %}
+  Draws one of the painting illustrations from the Size guide, in CSS, filling its parent: Water Lilies, The Kiss, Wheat Field, Starry Night, The Great Wave, Sunflowers, Impression, Sunrise, Pearl Earring, Composition, Line Art.
+  Used by the Hanging guide, so both pages show the same paintings.
+
+  @param {string} key - lilies, kiss, wheat, starry, wave, sun, sunrise, pearl, grid, line
+  @param {string} [class] - Extra classes
+
+  @example
+  {% render 'art-drawing', key: 'kiss' %}
+{% enddoc %}
+
+{%- case key -%}
+  {%- when 'lilies' -%}
+    <div class="artd__ai {{ class }} artd__ai--lilies"></div>
+  {%- when 'kiss' -%}
+    <div class="artd__ai {{ class }} artd__ai--kiss"><i class="artd__k1"></i><i class="artd__k2"></i><i class="artd__k3"></i><i class="artd__k4"></i><i class="artd__k5"></i></div>
+  {%- when 'wheat' -%}
+    <div class="artd__ai {{ class }} artd__ai--wheat"><i class="artd__w1"></i><i class="artd__w2"></i><i class="artd__w3"></i><i class="artd__w4"></i></div>
+  {%- when 'starry' -%}
+    <div class="artd__ai {{ class }} artd__ai--starry"><i class="artd__s1"></i><i class="artd__s2"></i><i class="artd__s3"></i></div>
+  {%- when 'wave' -%}
+    <div class="artd__ai {{ class }} artd__ai--wave"><i class="artd__g4"></i><i class="artd__g3"></i><i class="artd__g1"></i><i class="artd__g2"></i></div>
+  {%- when 'sun' -%}
+    <div class="artd__ai {{ class }} artd__ai--sun"><i class="artd__u1"></i></div>
+  {%- when 'sunrise' -%}
+    <div class="artd__ai {{ class }} artd__ai--sunrise"><i class="artd__r5"></i><i class="artd__r1"></i><i class="artd__r2"></i><i class="artd__r3"></i><i class="artd__r4"></i></div>
+  {%- when 'pearl' -%}
+    <div class="artd__ai {{ class }} artd__ai--pearl"><i class="artd__p5"></i><i class="artd__p3"></i><i class="artd__p1"></i><i class="artd__p2"></i><i class="artd__p4"></i></div>
+  {%- when 'grid' -%}
+    <div class="artd__ai {{ class }} artd__ai--grid"><i class="artd__m1"></i><i class="artd__m2"></i><i class="artd__m3"></i><i class="artd__m4"></i><i class="artd__m5"></i><i class="artd__m6"></i><i class="artd__m7"></i><i class="artd__m8"></i></div>
+  {%- when 'line' -%}
+    <div class="artd__ai {{ class }} artd__ai--line"><i class="artd__l1"></i><i class="artd__l2"></i><i class="artd__l3"></i></div>
+  {%- else -%}
+    <div class="artd__ai {{ class }} artd__ai--lilies"></div>
+{%- endcase -%}
+
+{% stylesheet %}
+  .artd__ai--starry {
+    background:
+      radial-gradient(circle at 22% 20%, #F4E27A 0 2.5%, rgba(244,226,122,.35) 3% 6%, transparent 7%),
+      radial-gradient(circle at 46% 13%, #F4E27A 0 2%, rgba(244,226,122,.35) 2.5% 5%, transparent 6%),
+      radial-gradient(circle at 60% 36%, #F4E27A 0 2.5%, rgba(244,226,122,.35) 3% 6%, transparent 7%),
+      radial-gradient(circle at 34% 42%, #F4E27A 0 2%, rgba(244,226,122,.3) 2.5% 5%, transparent 6%),
+      repeating-radial-gradient(circle at 48% 30%, rgba(130,170,230,.28) 0 2px, transparent 2px 8px),
+      linear-gradient(180deg, #172552 0%, #2A4789 60%, #1E3166 100%);
+  }
+  .artd__s1 { right: 9%; top: 7%; width: 18%; height: 18%; border-radius: 50%; background: radial-gradient(circle, #F6D14B 0 36%, #F2C230 37% 50%, rgba(242,194,48,.3) 52% 70%, transparent 72%); }
+  .artd__s2 { left: 8%; bottom: 0; width: 15%; height: 76%; border-radius: 50% 50% 12% 12% / 85% 85% 10% 10%; background: #1C2A19; }
+  .artd__s3 { left: 0; right: 0; bottom: 0; height: 17%; background: radial-gradient(circle at 40% 50%, #E9C95A 0 2%, transparent 3%), radial-gradient(circle at 62% 40%, #E9C95A 0 2%, transparent 3%), radial-gradient(circle at 80% 55%, #E9C95A 0 2%, transparent 3%), linear-gradient(#22305A, #151E3C); }
+  .artd__ai--wave { background: #EFE6D2; }
+  .artd__g1 { left: -12%; top: 26%; width: 78%; height: 74%; border-radius: 50% 50% 0 0; background: #24426F; }
+  .artd__g2 { left: 2%; top: 22%; width: 50%; height: 22%; border-radius: 50%; background: radial-gradient(circle at 30% 70%, #EFE6D2 0 12%, transparent 13%), radial-gradient(circle at 60% 60%, #EFE6D2 0 10%, transparent 11%), #F7F2E6; }
+  .artd__g3 { left: 58%; top: 58%; width: 26%; height: 18%; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #F7F2E6 0 30%, #4E6E98 31%); }
+  .artd__g4 { left: 0; right: 0; bottom: 0; height: 22%; background: repeating-radial-gradient(ellipse at 50% 0, #4F73A4 0 4px, #6B8DBA 4px 8px); }
+  .artd__ai--sun {
+    background:
+      radial-gradient(circle at 34% 30%, #6B3E12 0 5%, #F2B705 5.5% 12%, transparent 12.5%),
+      radial-gradient(circle at 62% 24%, #6B3E12 0 4.5%, #F5C211 5% 11%, transparent 11.5%),
+      radial-gradient(circle at 50% 44%, #6B3E12 0 5%, #EFA800 5.5% 12%, transparent 12.5%),
+      radial-gradient(circle at 24% 50%, #6B3E12 0 4%, #F2B705 4.5% 10%, transparent 10.5%),
+      radial-gradient(circle at 74% 46%, #6B3E12 0 4%, #F7C824 4.5% 10%, transparent 10.5%),
+      linear-gradient(180deg, #F0D35A 0 72%, #D4952A 72%);
+  }
+  .artd__u1 { left: 36%; bottom: 20%; width: 28%; height: 26%; border-radius: 20% 20% 30% 30%; background: linear-gradient(180deg, #E8B23A 0 50%, #2F6DB5 50% 56%, #E8B23A 56%); }
+  .artd__ai--sunrise { background: linear-gradient(180deg, #A2ADB3 0%, #C3B7A6 38%, #98A3A6 52%, #7F8C92 100%); }
+  .artd__r1 { left: 52%; top: 30%; width: 9%; height: 9%; border-radius: 50%; background: #E8692E; }
+  .artd__r2 { left: 53%; top: 50%; width: 7%; height: 34%; background: repeating-linear-gradient(0deg, #E8692E 0 2px, transparent 2px 7px); opacity: .85; }
+  .artd__r3 { left: 26%; top: 60%; width: 14%; height: 5%; border-radius: 0 0 50% 50%; background: #3E4A52; }
+  .artd__r4 { left: 70%; top: 66%; width: 10%; height: 4%; border-radius: 0 0 50% 50%; background: #4A5660; }
+  .artd__r5 { left: 10%; top: 32%; width: 22%; height: 12%; background: linear-gradient(90deg, transparent, rgba(80,90,100,.45), transparent); }
+  .artd__ai--pearl { background: radial-gradient(ellipse at 45% 45%, #1E1E1C 0 40%, #0E0E0D 80%); }
+  .artd__p1 { left: 31%; top: 30%; width: 34%; height: 44%; border-radius: 48% 48% 46% 46%; background: linear-gradient(100deg, #EBCDAA, #C9A27E); }
+  .artd__p2 { left: 27%; top: 17%; width: 44%; height: 24%; border-radius: 50% 50% 30% 30%; background: linear-gradient(180deg, #3A6CB4, #22457E); }
+  .artd__p3 { left: 60%; top: 14%; width: 14%; height: 44%; border-radius: 30% 30% 50% 50%; background: linear-gradient(180deg, #E2BE5A, #B88F33); }
+  .artd__p4 { left: 37%; top: 63%; width: 5%; height: 5%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFFFFF 0 25%, #B9BEC4 60%); }
+  .artd__p5 { left: 18%; bottom: 0; width: 64%; height: 24%; border-radius: 50% 50% 0 0; background: #6B4E2C; }
+  .artd__ai--grid { background: #F4F1E8; }
+  .artd__m1 { left: 0; top: 0; width: 32%; height: 38%; background: #D7261E; }
+  .artd__m2 { left: 76%; top: 72%; width: 24%; height: 28%; background: #1E4E9C; }
+  .artd__m3 { left: 0; top: 86%; width: 32%; height: 14%; background: #F2D21B; }
+  .artd__m4 { left: 32%; top: 0; width: 3%; height: 100%; background: #111111; }
+  .artd__m5 { left: 74%; top: 38%; width: 3%; height: 62%; background: #111111; }
+  .artd__m6 { left: 0; top: 37%; width: 100%; height: 3%; background: #111111; }
+  .artd__m7 { left: 0; top: 84%; width: 35%; height: 3%; background: #111111; }
+  .artd__m8 { left: 74%; top: 70%; width: 26%; height: 3%; background: #111111; }
+  .artd__ai--line { background: #F2EDE4; }
+  .artd__l1 { left: 30%; top: 22%; width: 36%; height: 36%; border-radius: 50%; border: max(1px, .9cqmin) solid #1A1A1A; box-sizing: border-box; }
+  .artd__l2 { left: 44%; top: 52%; width: 34%; height: 30%; border-radius: 50% 50% 0 0; background: #C9785A; }
+  .artd__l3 { left: 22%; top: 70%; width: 5%; height: 5%; border-radius: 50%; background: #1A1A1A; }
+  .artd__ai {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: max(100cqw, 100cqh); height: max(100cqw, 100cqh);
+  }
+  .artd__ai i { position: absolute; display: block; }
+  .artd__ai--lilies {
+    background:
+      radial-gradient(ellipse 20% 6% at 26% 22%, #B9CF7A 0 60%, transparent 64%),
+      radial-gradient(ellipse 16% 5% at 72% 34%, #A9C46B 0 60%, transparent 64%),
+      radial-gradient(ellipse 24% 6% at 50% 58%, #B7CC78 0 60%, transparent 64%),
+      radial-gradient(ellipse 16% 5% at 28% 80%, #9FBD6A 0 60%, transparent 64%),
+      radial-gradient(ellipse 14% 4% at 78% 76%, #ABC66F 0 60%, transparent 64%),
+      radial-gradient(circle at 28% 21%, #EBA3B2 0 3%, transparent 4%),
+      radial-gradient(circle at 54% 57%, #F2B6C1 0 3%, transparent 4%),
+      radial-gradient(circle at 74% 33%, #E39AA8 0 2.5%, transparent 3.5%),
+      linear-gradient(170deg, #6F8FB0 0%, #7EA0A6 38%, #5E7F93 68%, #6E8C7B 100%);
+  }
+  .artd__ai--kiss {
+    background:
+      radial-gradient(circle at 20% 30%, #D9B85A 0 2%, transparent 3%),
+      radial-gradient(circle at 80% 70%, #C9A445 0 2%, transparent 3%),
+      radial-gradient(circle at 15% 75%, #D4B04E 0 1.5%, transparent 2.5%),
+      linear-gradient(160deg, #A8843A 0%, #C29A44 50%, #9E7B33 100%);
+  }
+  .artd__k1 { left: 30%; top: 10%; width: 40%; height: 74%; border-radius: 48% 48% 30% 30%; background: linear-gradient(180deg, #E4BF57, #D2A93F); }
+  .artd__k2 { left: 36%; top: 30%; width: 13%; height: 48%; background-color: #F3E8C8; background-image: repeating-conic-gradient(#2A2A2A 0 25%, #F3E8C8 0 50%); background-size: 4px 4px; }
+  .artd__k3 { left: 53%; top: 36%; width: 12%; height: 40%; border-radius: 40%; background: radial-gradient(circle at 30% 30%, #B5543C 0 18%, transparent 20%), radial-gradient(circle at 70% 60%, #4E6FA0 0 18%, transparent 20%), #E8C866; }
+  .artd__k4 { left: 41%; top: 12%; width: 16%; height: 16%; border-radius: 50%; background: #E9C9A8; }
+  .artd__k5 { left: 0; right: 0; bottom: 0; height: 18%; background: radial-gradient(circle at 15% 50%, #E3A14A 0 8%, transparent 10%), radial-gradient(circle at 45% 40%, #6C9A57 0 8%, transparent 10%), radial-gradient(circle at 80% 55%, #D96A6A 0 8%, transparent 10%), #7F8F45; }
+  .artd__ai--wheat { background: linear-gradient(180deg, #4F7FB8 0%, #7FA6CF 52%, #9DBBD8 56%); }
+  .artd__w1 { left: 64%; top: 12%; width: 14%; height: 14%; border-radius: 50%; background: radial-gradient(circle, #F4E07A 0 45%, #E8C95A 46% 70%, transparent 72%); }
+  .artd__w2 { left: 0; right: 0; top: 30%; height: 10%; background: radial-gradient(ellipse 30% 60% at 30% 60%, #BFD3E6 0 60%, transparent 64%), radial-gradient(ellipse 26% 50% at 78% 40%, #C9DBEC 0 60%, transparent 64%); }
+  .artd__w3 { left: 0; right: 0; bottom: 0; height: 46%; background: repeating-linear-gradient(100deg, #DDB94A 0 3px, #C79E35 3px 6px, #E6C860 6px 8px); }
+  .artd__w4 { left: 14%; bottom: 30%; width: 8%; height: 34%; border-radius: 50% 50% 20% 20%; background: #2F4A33; }
+{% endstylesheet %}

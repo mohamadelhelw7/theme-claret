@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1
+- **Hanging guide: two thirds is two thirds.** The size finder took the size closest to two thirds, which could go well over it (a set of three at 86% of a 220 cm sofa). It now takes the largest sizes that stay within two thirds and leaves out suggestions under about half. In the tips, the sofa's arms are as high as its back, so art at two thirds of the sofa reads as two thirds, and the set of three is two thirds wide.
+- **Hanging guide: drawn paintings**, the same ones as in the Size guide (The Kiss, Starry Night, The Great Wave, Sunflowers and more), in the tips and the size finder. **Paintings in the drawings** switches back to your own paintings.
+
 ## 1.7.0
 - **Fixed: the hanging kit never reached the bag.** With the kit ticked, Add to bag (and the sticky bar) added only the painting. The form's hidden variant field is named `id`, which hides `form.id` in browsers, so the check for the main product form always failed. It now reads the form's id attribute. Buy it now was not affected.
 - **Buy 2, get 1 free bar** in the cart drawer and on the cart page, from Art Cellar's Atelier theme: the same messages and steps (1, 2, gift), counting paintings and leaving out the products you list (the hanger). Theme settings → Cart. English and Arabic.

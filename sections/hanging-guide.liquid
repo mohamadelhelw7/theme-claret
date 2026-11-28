@@ -13,6 +13,10 @@
   endif
   assign arts = hg_collection.products
   assign art_count = arts.size
+  if section.settings.art_source == 'drawn'
+    assign art_count = 0
+  endif
+  assign drawings = 'kiss,starry,wave,sun,lilies,wheat,sunrise,pearl' | split: ','
   assign woods = 'oak,espresso,black,umber' | split: ','
   assign guide_url = section.settings.button_link
   if guide_url == blank
@@ -25,14 +29,14 @@
 -%}
 
 {%- capture thg_sofa -%}
-  <i style="left:7%;right:7%;top:0;height:52%;background:#E2E2E2;border-radius:10px 10px 3px 3px"></i>
-  <i style="left:8%;width:41.5%;top:42%;height:30%;background:#EDEDED;border-radius:4px"></i>
-  <i style="left:50.5%;width:41.5%;top:42%;height:30%;background:#EDEDED;border-radius:4px"></i>
-  <i style="left:0;width:9%;top:28%;height:60%;background:#D4D4D4;border-radius:12px 12px 3px 3px"></i>
-  <i style="right:0;width:9%;top:28%;height:60%;background:#D4D4D4;border-radius:12px 12px 3px 3px"></i>
-  <i style="left:2%;right:2%;top:72%;height:16%;background:#D4D4D4;border-radius:3px"></i>
-  <i style="left:6%;width:1.5%;top:88%;height:12%;background:#262626"></i>
-  <i style="right:6%;width:1.5%;top:88%;height:12%;background:#262626"></i>
+  <i style="left:0;right:0;top:0;height:56%;background:#E2E2E2;border-radius:8px 8px 2px 2px"></i>
+  <i style="left:0;width:8%;top:0;height:88%;background:#D4D4D4;border-radius:8px 8px 2px 2px"></i>
+  <i style="right:0;width:8%;top:0;height:88%;background:#D4D4D4;border-radius:8px 8px 2px 2px"></i>
+  <i style="left:8.5%;width:41.25%;top:42%;height:30%;background:#EDEDED;border-radius:4px"></i>
+  <i style="left:50.25%;width:41.25%;top:42%;height:30%;background:#EDEDED;border-radius:4px"></i>
+  <i style="left:8%;right:8%;top:72%;height:16%;background:#D4D4D4"></i>
+  <i style="left:5%;width:1.5%;top:88%;height:12%;background:#262626"></i>
+  <i style="right:5%;width:1.5%;top:88%;height:12%;background:#262626"></i>
 {%- endcapture -%}
 
 <div
@@ -65,6 +69,17 @@
             assign img1 = nil
             assign img2 = nil
             assign img3 = nil
+            assign dk1 = forloop.index0 | modulo: drawings.size
+            assign dk2 = forloop.index0 | plus: 3 | modulo: drawings.size
+            assign dk3 = forloop.index0 | plus: 5 | modulo: drawings.size
+            assign d1 = drawings[dk1]
+            assign d2 = drawings[dk2]
+            assign d3 = drawings[dk3]
+            if art_count > 0
+              assign d1 = ''
+              assign d2 = ''
+              assign d3 = ''
+            endif
             if art_count > 0
               assign k1 = forloop.index0 | modulo: art_count
               assign k2 = forloop.index0 | plus: 1 | modulo: art_count
@@ -122,57 +137,57 @@
                     {%- case ill -%}
                       {%- when 'too_high' -%}
                         {%- if good -%}
-                          {% render 'hang-frame', box: '40,40,20,22', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '40,40,20,22', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                           {%- if t_measure != blank -%}<span class="thg__vdim" style="left: 63%; bottom: 28%; height: 12%;"><b>{{ t_measure | escape }}</b></span>{%- endif -%}
                         {%- else -%}
-                          {% render 'hang-frame', box: '40,66,20,22', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '40,66,20,22', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                         {%- endif -%}
                       {%- when 'too_close' -%}
                         {%- if good -%}
-                          {% render 'hang-frame', box: '36,39,28,22', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '36,39,28,22', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                           {%- if t_measure != blank -%}<span class="thg__vdim" style="left: 67%; bottom: 28%; height: 11%;"><b>{{ t_measure | escape }}</b></span>{%- endif -%}
                         {%- else -%}
-                          {% render 'hang-frame', box: '36,29,28,22', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '36,29,28,22', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                         {%- endif -%}
                       {%- when 'too_small' -%}
                         {%- if good -%}
-                          {% render 'hang-frame', box: '30,38,40,26', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '30,38,40,26', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                           {%- if t_measure != blank -%}<span class="thg__hdim" style="left: 30%; width: 40%; bottom: 69%;"><b>{{ t_measure | escape }}</b></span>{%- endif -%}
                         {%- else -%}
-                          {% render 'hang-frame', box: '45,40,10,13', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '45,40,10,13', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                         {%- endif -%}
                       {%- when 'too_wide' -%}
                         {%- if good -%}
-                          {% render 'hang-frame', box: '30,38,40,26', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '30,38,40,26', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                           {%- if t_measure != blank -%}<span class="thg__hdim" style="left: 30%; width: 40%; bottom: 69%;"><b>{{ t_measure | escape }}</b></span>{%- endif -%}
                         {%- else -%}
-                          {% render 'hang-frame', box: '14,38,72,26', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '14,38,72,26', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                         {%- endif -%}
                       {%- when 'off_center' -%}
                         {%- if good -%}
-                          {% render 'hang-frame', box: '33,38,34,26', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '33,38,34,26', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                           <span class="thg__center" style="bottom: 28%; height: 44%;"></span>
                         {%- else -%}
-                          {% render 'hang-frame', box: '6,38,34,26', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '6,38,34,26', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                           <span class="thg__center" style="bottom: 28%; height: 44%;"></span>
                         {%- endif -%}
                       {%- when 'uneven_set' -%}
                         {%- if good -%}
-                          {% render 'hang-frame', box: '27,38,14,22', wood: w1, image: img1, index: tip_i %}
-                          {% render 'hang-frame', box: '43,38,14,22', wood: w2, image: img2, index: tip_i2 %}
-                          {% render 'hang-frame', box: '59,38,14,22', wood: w3, image: img3, index: tip_i3 %}
-                          {%- if t_measure != blank -%}<span class="thg__hdim thg__hdim--gap" style="left: 41%; width: 2%; bottom: 64%;"><b>{{ t_measure | escape }}</b></span>{%- endif -%}
+                          {% render 'hang-frame', box: '30,38,12,19', wood: w1, image: img1, index: tip_i, drawing: d1 %}
+                          {% render 'hang-frame', box: '44,38,12,19', wood: w2, image: img2, index: tip_i2, drawing: d2 %}
+                          {% render 'hang-frame', box: '58,38,12,19', wood: w3, image: img3, index: tip_i3, drawing: d3 %}
+                          {%- if t_measure != blank -%}<span class="thg__hdim thg__hdim--gap" style="left: 42%; width: 2%; bottom: 61%;"><b>{{ t_measure | escape }}</b></span>{%- endif -%}
                         {%- else -%}
-                          {% render 'hang-frame', box: '23,37,14,22', wood: w1, image: img1, index: tip_i %}
-                          {% render 'hang-frame', box: '41,44,14,22', wood: w2, image: img2, index: tip_i2 %}
-                          {% render 'hang-frame', box: '63,39,14,22', wood: w3, image: img3, index: tip_i3 %}
+                          {% render 'hang-frame', box: '25,37,12,19', wood: w1, image: img1, index: tip_i, drawing: d1 %}
+                          {% render 'hang-frame', box: '41,44,12,19', wood: w2, image: img2, index: tip_i2, drawing: d2 %}
+                          {% render 'hang-frame', box: '61,39,12,19', wood: w3, image: img3, index: tip_i3, drawing: d3 %}
                         {%- endif -%}
                       {%- when 'empty_wall' -%}
                         {%- if good -%}
-                          {% render 'hang-frame', box: '42,42,16,22', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '42,42,16,22', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                           <span class="thg__center thg__center--h" style="bottom: 53%;"></span>
                         {%- else -%}
-                          {% render 'hang-frame', box: '42,70,16,22', wood: w1, image: img1, index: tip_i %}
+                          {% render 'hang-frame', box: '42,70,16,22', wood: w1, image: img1, index: tip_i, drawing: d1 %}
                         {%- endif -%}
                     {%- endcase -%}
                     {%- unless ill == 'empty_wall' -%}
@@ -213,6 +228,7 @@
             "horizontal": {{ section.settings.sizes_horizontal | json }},
             "square": {{ section.settings.sizes_square | json }},
             "woods": {{ finder_woods | json }},
+            "drawn": {% if art_count > 0 %}false{% else %}true{% endif %},
             "arts": [
               {%- for p in arts limit: 3 -%}
                 {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 600 | json }}{%- else -%}""{%- endif -%}
@@ -284,6 +300,11 @@
         {%- endif -%}
 
         <template data-thg-sofa>{{ thg_sofa }}</template>
+        {%- if art_count == 0 -%}
+          {%- for key in drawings limit: 3 -%}
+            <template data-thg-drawing>{% render 'art-drawing', key: key %}</template>
+          {%- endfor -%}
+        {%- endif -%}
       </hang-finder>
     {%- elsif guide_url != blank and section.settings.button_label != blank -%}
       <div class="thg__cta">
@@ -320,6 +341,7 @@
         this.dims = this.querySelector('[data-thg-dims]');
         const sofa = this.querySelector('template[data-thg-sofa]');
         this.sofa = sofa ? sofa.innerHTML : '';
+        this.drawings = Array.from(this.querySelectorAll('template[data-thg-drawing]')).map((tpl) => tpl.innerHTML);
         this.querySelectorAll('[data-thg-step]').forEach((button) => {
           button.addEventListener('click', () => this.setWidth(this.width() + Number(button.dataset.thgStep)));
         });
@@ -366,24 +388,27 @@
           .filter((size) => size.length === 2 && size[0] > 0 && size[1] > 0);
       }
 
-      // For one painting and for sets of 2 and 3: the size whose width comes closest to the target, if the art fits over the furniture
+      // For one painting and for sets of 2 and 3: the largest size that keeps the art within two thirds of the furniture
+      // (the share setting). Suggestions that would fill less than about half are left out, unless nothing else fits.
       options(furn) {
         const target = (furn * this.cfg.share) / 100;
+        const least = (furn * Math.max(0, this.cfg.share - 17)) / 100;
         const gap = Number(this.cfg.gap) || 0;
         const list = this.sizes();
-        const out = [];
+        const all = [];
         for (let n = 1; n <= 3; n += 1) {
           const each = (target - (n - 1) * gap) / n;
           let best = null;
           list.forEach((size) => {
-            if (!best || Math.abs(size[0] - each) < Math.abs(best[0] - each)) best = size;
+            if (size[0] <= each + 0.5 && (!best || size[0] > best[0])) best = size;
           });
           if (!best) continue;
           const total = n * best[0] + (n - 1) * gap;
-          if (total > furn) continue;
-          out.push({ n, w: best[0], h: best[1], total, share: Math.round((total / furn) * 100) });
+          all.push({ n, w: best[0], h: best[1], total, share: Math.round((total / furn) * 100) });
         }
-        return out;
+        const good = all.filter((option) => option.total >= least);
+        if (good.length || !all.length) return good;
+        return [all.reduce((a, b) => (b.total > a.total ? b : a))];
       }
 
       size(w, h) {
@@ -396,7 +421,7 @@
         const options = this.options(furn);
         let chosen = options.find((option) => option.n === this.pick);
         if (!chosen && options.length) {
-          chosen = options.reduce((best, option) => (Math.abs(option.total - target) < Math.abs(best.total - target) ? option : best));
+          chosen = options.reduce((best, option) => (option.total > best.total ? option : best));
         }
         this.querySelectorAll('[data-thg-shape]').forEach((button) => {
           button.setAttribute('aria-pressed', String(button.dataset.thgShape === this.shape));
@@ -439,7 +464,10 @@
           for (let i = 0; i < option.n; i += 1) {
             const src = arts.length ? arts[i % arts.length] : '';
             const wood = woods[i] || 'oak';
-            const art = src ? `<img class="thg__art" src="${src}" alt="">` : '<span class="thg__art thg__art--plain"></span>';
+            const drawing = this.drawings.length ? this.drawings[i % this.drawings.length] : '';
+            let art = '<span class="thg__art thg__art--plain"></span>';
+            if (this.cfg.drawn && drawing) art = `<span class="thg__art thg__art--drawn">${drawing}</span>`;
+            else if (src) art = `<img class="thg__art" src="${src}" alt="">`;
             html += `<span class="thg__frame thg__frame--${wood}" style="left:${pc(x(left))};bottom:${pc(y(sofaH + above))};width:${pc(x(option.w))};height:${pc(y(option.h))}">${art}</span>`;
             left += option.w + gap;
           }
@@ -546,6 +574,7 @@
   .thg__frame--black { background: #2c2c2c; }
   .thg__frame--none { padding: 0; background: transparent; }
   .thg__art { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thg__art--drawn { position: relative; overflow: hidden; container-type: size; }
   .thg__art--drawn svg { display: block; width: 100%; height: 100%; }
   .thg__art--plain { background: linear-gradient(160deg, #cfc6b4, #8f9a92); }
 
@@ -749,7 +778,17 @@
     { "type": "header", "content": "Tips" },
     { "type": "text", "id": "mistake_label", "label": "Mistake label", "default": "Avoid" },
     { "type": "text", "id": "correct_label", "label": "Right way label", "default": "Do this" },
-    { "type": "collection", "id": "collection", "label": "Paintings in the drawings", "info": "Empty: all paintings" },
+    {
+      "type": "select",
+      "id": "art_source",
+      "label": "Paintings in the drawings",
+      "options": [
+        { "value": "drawn", "label": "Drawn paintings, as in the Size guide" },
+        { "value": "store", "label": "Your paintings" }
+      ],
+      "default": "drawn"
+    },
+    { "type": "collection", "id": "collection", "label": "Your paintings from", "info": "With Your paintings. Empty: all paintings" },
     {
       "type": "select",
       "id": "frame",
