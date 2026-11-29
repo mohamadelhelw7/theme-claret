@@ -1,7 +1,8 @@
 {% doc %}
   The painting's choices. A frame option shows as small white tiles, each with a corner of the real frame.
   A size option is a small dropdown that lists every size with its price and a little shape drawn to scale,
-  with an underlined Size guide link beside it that opens a popup. Other options show as buttons.
+  with an underlined Size guide link beside it. The link opens the Size guide page on this painting's own sizes
+  (or, if set so or when there is no such page, a popup with the sizes). Other options show as buttons.
   When frames come from a product options app instead, the tiles can still show: picking one changes
   the frame on the wall and picks the same frame in the app.
 
@@ -14,6 +15,16 @@
   assign size_names = settings.size_option_names | downcase | split: ','
   assign id_prefix = 'FolioOptions-' | append: block.id
   assign guide_id = 'SizeGuide-' | append: block.id
+  assign guide_url = ''
+  if block.settings.guide_opens == 'page'
+    assign guide_page = block.settings.guide_page
+    if guide_page == blank
+      assign guide_page = pages['size-guide']
+    endif
+    if guide_page != blank and guide_page.url != blank
+      assign guide_url = guide_page.url | append: '?product=' | append: product.handle
+    endif
+  endif
   assign has_frame_option = false
   assign size_option = nil
   for option in product.options_with_values
@@ -106,7 +117,11 @@
             <div class="fopt__label">
               <label for="{{ option_id }}">{{ option.name | escape }}</label>
               {%- if block.settings.show_guide -%}
-                <button type="button" class="fopt__guide" data-modal-open="{{ guide_id }}" aria-haspopup="dialog">{{ block.settings.guide_label | escape }}</button>
+                {%- if guide_url != blank -%}
+                  <a class="fopt__guide" href="{{ guide_url }}">{{ block.settings.guide_label | escape }}</a>
+                {%- else -%}
+                  <button type="button" class="fopt__guide" data-modal-open="{{ guide_id }}" aria-haspopup="dialog">{{ block.settings.guide_label | escape }}</button>
+                {%- endif -%}
               {%- endif -%}
             </div>
             <size-select class="fsize">
@@ -157,7 +172,7 @@
     </variant-picker>
   {%- endunless -%}
 
-  {%- if block.settings.show_guide and size_option -%}
+  {%- if block.settings.show_guide and size_option and guide_url == blank -%}
     {%- assign size_index = size_option.position | minus: 1 -%}
     <dialog id="{{ guide_id }}" class="modal fguide" aria-labelledby="{{ guide_id }}-title">
       <div class="fguide__in">
@@ -659,6 +674,19 @@
     { "type": "header", "content": "Size guide" },
     { "type": "checkbox", "id": "show_guide", "label": "Show a Size guide link beside the sizes", "default": true },
     { "type": "text", "id": "guide_label", "label": "Link label", "default": "Size guide" },
+    {
+      "type": "select",
+      "id": "guide_opens",
+      "label": "Size guide opens",
+      "options": [
+        { "value": "page", "label": "The Size guide page" },
+        { "value": "popup", "label": "A popup with the sizes" }
+      ],
+      "default": "page",
+      "info": "The page opens on this painting's own sizes and photo. Without a Size guide page, the popup shows."
+    },
+    { "type": "page", "id": "guide_page", "label": "Size guide page", "info": "Empty: your page with the handle size-guide" },
+    { "type": "header", "content": "Size guide popup" },
     { "type": "text", "id": "guide_heading", "label": "Popup heading", "default": "Size guide" },
     { "type": "richtext", "id": "guide_intro", "label": "Intro", "default": "<p>Sizes are the painting itself, width × height.</p>" },
     { "type": "richtext", "id": "guide_tips", "label": "Tips under the table", "default": "<p><strong>Measure the wall.</strong> Mark the space with tape before you choose, and look at it from across the room.</p><p><strong>Above a sofa or bed.</strong> A painting about two thirds the width of the furniture usually looks balanced.</p>" },

@@ -166,7 +166,7 @@ The product template has three sections.
   - **Artist line**: the artist (the product's vendor, hidden when it is the store's name) and the note from the metafield **custom.artist_note**.
   - **Painting price**: with its own **Size** and **Size on phones**.
   - **Star rating**: shows once your review app saves a rating on the product.
-  - **Frame and size**: the frame tiles, the size dropdown with every price, and an underlined **Size guide** link that opens a popup with every size in centimetres and inches, and your tips.
+  - **Frame and size**: the frame tiles, the size dropdown with every price, and an underlined **Size guide** link that opens your Size guide page on this painting's own sizes and photo (pick the page in the block, or it uses the page with the handle `size-guide`). **Size guide opens → A popup with the sizes** shows every size in centimetres and inches with your tips instead.
   - **Stock status**: not on the page; add it under **Add block** if you want it.
   - **Buy buttons**: **Add to bag** with the price, and **Buy it now** in black, which goes straight to checkout.
   - **Hanging kit**: one quiet line with a small **Add** button. Pick your hanging kit product in the block. Once added, it goes to the bag with the painting and its price is added to Add to bag.

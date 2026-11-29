@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.3
+- **Thinner lines:** the line under the header and the line along the top of the footer are 1px (they were 2px and 3px).
+- **Size guide link on the product page opens the Size guide page**, on the painting's own sizes and photo (`/pages/size-guide?product=<handle>`). New block settings: **Size guide opens** (the page, or the old popup) and **Size guide page**. Without a Size guide page the popup shows.
+
 ## 1.7.2
 - **Buy 2, get 1 free bar counts paintings only.** It counted every product except the handles in a list (only `double-face-hanger`, from Atelier), so other hangers counted as artworks. Now only products with a Size option count; hangers and hanging kits never do. **What counts toward the offer** in Theme settings → Cart can switch back to every product, and **Also leave out** takes handles.
 - **No "You may also like" in the cart:** off in the cart drawer and on the cart page (**Suggest products in the cart** and **Suggest products on the cart page** turn them back on).
