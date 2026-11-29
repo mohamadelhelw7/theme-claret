@@ -2528,7 +2528,7 @@
   }
   customElements.define('reel-row', ReelRow);
 
-  /* Shopping tools: saved items, size finder, back in stock, page transitions, load more, card video, photo trail, tab bar, back to top */
+  /* Shopping tools: saved items, size finder, back in stock, page transitions, load more, card video, photo trail, tab bar */
   const SAVED_KEY = 'theme:saved';
   const MY_SIZE_KEY = 'theme:my-size';
   const sizeNames = (theme.sizeNames || []).map((name) => String(name).trim()).filter(Boolean);
@@ -3036,30 +3036,6 @@
   }
   customElements.define('tab-bar', TabBar);
 
-  class BackToTop extends HTMLElement {
-    connectedCallback() {
-      this.querySelector('button')?.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
-      });
-      this.onScroll = () => {
-        if (this.frame) return;
-        this.frame = requestAnimationFrame(() => {
-          this.frame = null;
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-          this.style.setProperty('--progress', progress.toFixed(3));
-          this.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
-        });
-      };
-      window.addEventListener('scroll', this.onScroll, { passive: true });
-      this.onScroll();
-    }
-
-    disconnectedCallback() {
-      window.removeEventListener('scroll', this.onScroll);
-    }
-  }
-  customElements.define('back-to-top', BackToTop);
 
 
 })();

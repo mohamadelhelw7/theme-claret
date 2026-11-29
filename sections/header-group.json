@@ -8,25 +8,20 @@
         "a_1": {
           "type": "_announcement",
           "settings": {
-            "text": "Seven sizes, from 20 × 30 to 70 × 100 cm"
-          }
-        },
-        "a_2": {
-          "type": "_announcement",
-          "settings": {
-            "text": "Oak, umber, espresso or black frames, or no frame"
-          }
+            "text": "BUY 2 GET 1 FREE"
+          },
+          "blocks": {}
         },
         "a_3": {
           "type": "_announcement",
           "settings": {
             "text": "English · العربية"
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
         "a_1",
-        "a_2",
         "a_3"
       ],
       "settings": {
@@ -37,23 +32,31 @@
         "speed": 40,
         "direction": "forward",
         "rotate_seconds": 4,
-        "label_font": true,
-        "rule_below": true,
-        "text_scale": 100,
         "pad_top": 8,
-        "pad_bottom": 8
+        "pad_bottom": 8,
+        "text_scale": 100,
+        "label_font": true,
+        "rule_below": true
       }
     },
     "header": {
       "type": "folio-header",
       "settings": {
         "color_scheme": "scheme-1",
-        "logo_width": 120,
-        "logo_width_mobile": 95,
+        "logo": "shopify://shop_images/2_ccfe6565-dc7a-4797-8efa-33db093173ef.png",
+        "logo_width": 140,
+        "logo_width_mobile": 120,
+        "logo_height": 52,
+        "wordmark": "Art *Cellar*",
+        "wordmark_size": 100,
+        "menu_size": 100,
         "logo_position": "center",
+        "pad_top": 12,
+        "pad_bottom": 12,
         "sticky": "scroll_up",
         "show_border": true,
         "transparent_home": false,
+        "transparent_text": "#ffffff",
         "menu": "main-menu",
         "menu_style": "mega",
         "action_style": "words",
@@ -62,16 +65,11 @@
         "show_account": false,
         "show_saved": false,
         "show_language": true,
+        "show_language_mobile": true,
         "show_country": false,
         "drawer_show_whatsapp": true,
         "drawer_show_localization": true,
-        "drawer_show_social": true,
-        "logo_height": 52,
-        "wordmark_size": 100,
-        "menu_size": 100,
-        "wordmark": "Art *Cellar*",
-        "pad_top": 20,
-        "pad_bottom": 20
+        "drawer_show_social": true
       }
     }
   },

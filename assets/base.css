@@ -2321,74 +2321,6 @@ saved-drawer.is-loading .saved-drawer__grid {
   color: var(--color-accent);
 }
 
-.back-to-top {
-  position: fixed;
-  inset-inline-start: 20px;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  z-index: 23;
-  display: block;
-  opacity: 0;
-  visibility: hidden;
-  translate: 0 12px;
-  transition: opacity 0.25s ease, translate 0.25s ease, visibility 0.25s;
-}
-
-.back-to-top.is-visible {
-  opacity: 1;
-  visibility: visible;
-  translate: none;
-}
-
-.back-to-top__button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--color-bg);
-  color: var(--color-text);
-  cursor: pointer;
-  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.55);
-}
-
-.back-to-top__ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  rotate: -90deg;
-}
-
-.back-to-top__track,
-.back-to-top__fill {
-  fill: none;
-  stroke-width: 2.5;
-}
-
-.back-to-top__track {
-  stroke: color-mix(in srgb, currentColor 18%, transparent);
-}
-
-.back-to-top__fill {
-  stroke: var(--color-accent);
-  stroke-linecap: round;
-  stroke-dasharray: 100px;
-  stroke-dashoffset: calc((1 - var(--progress, 0)) * 100px);
-}
-
-.back-to-top__arrow {
-  width: 18px;
-  height: 18px;
-  transition: translate 0.2s ease;
-}
-
-.back-to-top__button:hover .back-to-top__arrow {
-  translate: 0 -2px;
-}
-
 .load-more {
   display: grid;
   justify-items: center;
@@ -2487,7 +2419,6 @@ saved-drawer.is-loading .saved-drawer__grid {
     bottom: calc(88px + env(safe-area-inset-bottom));
   }
   html:has(.tab-bar) .toast,
-  html:has(.tab-bar) .back-to-top,
   html:has(.tab-bar) .popup--corner {
     bottom: calc(var(--tab-bar-h) + 12px);
   }

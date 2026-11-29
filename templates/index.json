@@ -3,6 +3,7 @@
     "hero": {
       "type": "colour-spectrum",
       "settings": {
+        "collection": "shop-all",
         "limit": 20,
         "frame": "mixed",
         "auto_sweep": true,
@@ -16,12 +17,53 @@
         "painting_size": 100,
         "color_scheme": "scheme-1",
         "pad_top": 0,
-        "pad_bottom": 48
+        "pad_bottom": 48,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
+      }
+    },
+    "hero_full": {
+      "type": "full-painting",
+      "disabled": true,
+      "settings": {
+        "limit": 6,
+        "show_credit": true,
+        "heading": "The great paintings, *framed for your walls.*",
+        "text": "<p>Seven sizes, five frames, ready to hang.</p>",
+        "button_label": "Shop paintings",
+        "button_link": "shopify://collections/all",
+        "button2_label": "Collections",
+        "button2_link": "shopify://collections",
+        "auto": true,
+        "speed": 5,
+        "drift": true,
+        "color_scheme": "scheme-1",
+        "text_color": "#ffffff",
+        "overlay": 60,
+        "height": "screen",
+        "aspect_ratio": "1.778",
+        "height_mobile": "screen",
+        "aspect_ratio_mobile": "0.8",
+        "heading_size": 100,
+        "heading_size_mobile": 100,
+        "text_size": 100,
+        "pad_top": 0,
+        "pad_bottom": 0,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     },
     "styles": {
       "type": "style-rooms",
       "settings": {
+        "collections": [
+          "scenic",
+          "portrait",
+          "botanical",
+          "abstract"
+        ],
         "frame": "mixed",
         "heading": "Shop by *style*",
         "side_label": "Collections",
@@ -31,7 +73,10 @@
         "painting_size": 100,
         "color_scheme": "scheme-1",
         "pad_top": 80,
-        "pad_bottom": 0
+        "pad_bottom": 0,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     },
     "spotlight": {
@@ -39,10 +84,19 @@
       "settings": {
         "color_scheme": "scheme-1",
         "heading": "New on the wall",
+        "collection": "van-gogh",
         "limit": 5,
         "frame": "mixed",
         "pad_top": 0,
-        "pad_bottom": 0
+        "pad_bottom": 0,
+        "heading_size": 100,
+        "title_size": 100,
+        "text_size": 100,
+        "wall_height": 100,
+        "painting_size": 100,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     },
     "promises": {
@@ -80,14 +134,18 @@
       ],
       "settings": {
         "color_scheme": "scheme-2",
+        "inner_pad": 56,
         "pad_top": 0,
         "pad_bottom": 0,
-        "inner_pad": 56
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     },
     "collection": {
       "type": "collection-grid",
       "settings": {
+        "collection": "abstract",
         "heading": "From *the collection*",
         "link_label": "View all",
         "products_to_show": 4,
@@ -98,7 +156,10 @@
         "text_size": 100,
         "color_scheme": "scheme-1",
         "pad_top": 80,
-        "pad_bottom": 80
+        "pad_bottom": 80,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     },
     "newsletter": {
@@ -111,7 +172,12 @@
         "heading": "New paintings, *first*",
         "text": "<p>Hear about new paintings and offers by email.</p>",
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "size_heading": 100,
+        "size_text": 100,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     },
     "support": {
@@ -121,32 +187,38 @@
           "type": "_support-channel",
           "settings": {
             "channel": "whatsapp",
+            "new_tab": false,
+            "icon": "auto",
             "title": "Chat on WhatsApp",
             "text": "Questions about sizes, frames or delivery",
             "link_label": "Start a chat"
-          }
+          },
+          "blocks": {}
         },
         "email": {
           "type": "_support-channel",
           "settings": {
             "channel": "email",
+            "new_tab": false,
             "icon": "auto",
             "title": "Email us",
             "text": "For orders and anything else",
             "link_label": "Write to us"
-          }
+          },
+          "blocks": {}
         },
         "instagram": {
           "type": "_support-channel",
           "settings": {
             "channel": "link",
-            "icon": "instagram",
             "link": "https://www.instagram.com/artcellareg",
             "new_tab": true,
+            "icon": "instagram",
             "title": "Instagram",
             "text": "New paintings and messages",
             "link_label": "Follow"
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -164,33 +236,17 @@
         "eyebrow": "Customer support",
         "heading": "Need a *hand?*",
         "text": "<p>Ask us about sizes, frames, orders or delivery.</p>",
+        "hours_label": "Hours",
+        "button_style": "secondary",
+        "image_position": "start",
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "size_heading": 100,
+        "size_text": 100,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
-    },
-    "hero_full": {
-      "type": "full-painting",
-      "settings": {
-        "limit": 6,
-        "show_credit": true,
-        "heading": "The great paintings, *framed for your walls.*",
-        "text": "<p>Seven sizes, five frames, ready to hang.</p>",
-        "button_label": "Shop paintings",
-        "button_link": "shopify://collections/all",
-        "button2_label": "Collections",
-        "button2_link": "shopify://collections",
-        "auto": true,
-        "speed": 5,
-        "drift": true,
-        "color_scheme": "scheme-1",
-        "text_color": "#FFFFFF",
-        "overlay": 60,
-        "height": "screen",
-        "height_mobile": "screen",
-        "pad_top": 0,
-        "pad_bottom": 0
-      },
-      "disabled": true
     }
   },
   "order": [

@@ -7,8 +7,7 @@
     "accessibility": {
       "skip_to_content": "Skip to content",
       "close": "Close",
-      "loading": "Loading",
-      "back_to_top": "Back to top"
+      "loading": "Loading"
     },
     "errors": {
       "generic": "Something went wrong. Please try again."
@@ -212,6 +211,10 @@
     "load_more": {
       "button": "Load more",
       "showing": "Showing {{ shown }} of {{ total }}"
+    },
+    "description": {
+      "more": "See more",
+      "less": "See less"
     }
   },
   "cart": {

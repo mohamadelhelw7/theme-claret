@@ -3,53 +3,143 @@
     "main": {
       "type": "main-folio",
       "blocks": {
+        "title": {
+          "type": "folio-title",
+          "settings": {
+            "size": 100,
+            "size_mobile": 75,
+            "block_align": "center",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
+        },
+        "artist": {
+          "type": "folio-artist",
+          "settings": {
+            "show_vendor": true,
+            "show_note": true,
+            "size": 100,
+            "block_align": "center",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
+        },
+        "price": {
+          "type": "folio-price",
+          "settings": {
+            "show_tax_note": false,
+            "size": 100,
+            "size_mobile": 75,
+            "block_align": "center",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
+        },
+        "rating": {
+          "type": "folio-rating",
+          "settings": {
+            "show_count": true,
+            "anchor": "reviews",
+            "size": 100,
+            "block_align": "center",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
+        },
         "options": {
           "type": "folio-options",
           "settings": {
+            "swatch_size": 48,
+            "text_size": 100,
             "app_frames": true,
             "frame_label": "Frame",
+            "app_woods": "oak,umber,espresso,black,none",
             "show_guide": true,
             "guide_label": "Size guide",
+            "guide_opens": "page",
             "guide_heading": "Size guide",
-            "swatch_size": 48
-          }
+            "guide_intro": "<p>Sizes are the painting itself, width × height.</p>",
+            "guide_tips": "<p><strong>Measure the wall.</strong> Mark the space with tape before you choose, and look at it from across the room.</p><p><strong>Above a sofa or bed.</strong> A painting about two thirds the width of the furniture usually looks balanced.</p>",
+            "block_align": "default",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
         },
         "buy": {
           "type": "folio-buy",
           "settings": {
             "show_price": true,
-            "show_buy_now": true,
             "button_height": 36,
-            "text_size": 11
-          }
+            "text_size": 11,
+            "show_buy_now": true,
+            "block_align": "default",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
         },
         "kit": {
           "type": "hanging-kit",
-          "settings": {}
+          "settings": {
+            "product": "no-nails-cling-hanger-2-pcs",
+            "size": 100,
+            "block_align": "default",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
         },
         "promises": {
           "type": "promises",
           "settings": {
+            "icon_size": 28,
+            "text_size": 100,
             "icon_1": "texture",
             "text_1": "Textured painting feel",
             "icon_2": "frame",
             "text_2": "Handmade wooden frame",
             "icon_3": "offer",
-            "text_3": "Buy 2, get 1 free"
-          }
+            "text_3": "Buy 2, get 1 free",
+            "block_align": "default",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
         },
         "about": {
           "type": "painting-about",
           "settings": {
             "heading": "About the painting",
-            "open": false
-          }
+            "open": false,
+            "block_align": "default",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
         },
         "details": {
           "type": "accordion",
           "settings": {
             "style": "lines",
-            "single_open": true
+            "single_open": true,
+            "block_align": "default",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
           },
           "blocks": {
             "sizes": {
@@ -57,8 +147,10 @@
               "settings": {
                 "heading": "Sizes and frames",
                 "icon": "none",
-                "content": "<p>Every painting comes in several sizes, framed or unframed. Open the Size guide for every size in centimetres and inches.</p>"
-              }
+                "content": "<p>Every painting comes in several sizes, framed or unframed. Open the Size guide for every size in centimetres and inches.</p>",
+                "open": false
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -71,38 +163,20 @@
             "label_order": "Order today",
             "label_ship": "We ship it",
             "label_arrive": "Delivered",
+            "size": 100,
             "ship_min": 1,
             "ship_max": 4,
             "arrive_min": 5,
             "arrive_max": 7,
             "skip_friday": false,
             "skip_saturday": false,
-            "skip_sunday": false
-          }
-        },
-        "title": {
-          "type": "folio-title",
-          "settings": {
-            "block_align": "center"
-          }
-        },
-        "artist": {
-          "type": "folio-artist",
-          "settings": {
-            "block_align": "center"
-          }
-        },
-        "price": {
-          "type": "folio-price",
-          "settings": {
-            "block_align": "center"
-          }
-        },
-        "rating": {
-          "type": "folio-rating",
-          "settings": {
-            "block_align": "center"
-          }
+            "skip_sunday": false,
+            "block_align": "default",
+            "block_font": "default",
+            "block_pt": 0,
+            "block_pb": 0
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -124,12 +198,20 @@
         "gallery_light": true,
         "show_thumbs": true,
         "media_position": "start",
-        "sticky_info": true,
         "pad_top": 24,
         "pad_bottom": 64,
         "blocks_gap": 36,
+        "wall_height": 100,
+        "painting_size": 100,
+        "wall_height_mobile": 120,
+        "painting_size_mobile": 114,
+        "wall_gap_mobile": 20,
+        "text_size": 100,
+        "sticky_info": true,
         "sticky_atc": "always",
-        "wall_gap_mobile": 20
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     },
     "recommendations": {
@@ -142,7 +224,12 @@
         "limit": 4,
         "mobile_layout": "swipe",
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "size_heading": 100,
+        "size_text": 100,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     },
     "faq": {
@@ -154,7 +241,8 @@
             "question": "Are the artworks painted or printed?",
             "answer": "<p>Our artworks are high-quality prints, not hand-painted originals. Each one is printed on cotton canvas with detailed, true-to-life colors comes with a 100% wooden frame. We choose famous artworks from art history and bring them to your wall at a fair price. Painted originals can cost thousands, but a print gives you the same beautiful image for a fraction of that.</p>",
             "open": true
-          }
+          },
+          "blocks": {}
         },
         "q_2": {
           "type": "_faq-item",
@@ -162,7 +250,8 @@
             "question": "Can you make a custom size?",
             "answer": "<p>Yes, we can make most artworks in a custom size. Our standard sizes are listed on each product page. If you need something different, message us on WhatsApp with the artwork name and the size you want, to chat click <a href=\"https://wa.me/whatsapp\" target=\"_blank\" rel=\"noopener\">here.</a></p>",
             "open": false
-          }
+          },
+          "blocks": {}
         },
         "q_3": {
           "type": "_faq-item",
@@ -170,7 +259,8 @@
             "question": "Can I order a custom artwork?",
             "answer": "<p>Yes, Send us your own image, photo, or idea, and we will print it on cotton canvas with the same quality as our other pieces. Message us on WhatsApp <a href=\"https://wa.me/whatsapp\" target=\"_blank\" rel=\"noopener\">here.</a></p>",
             "open": false
-          }
+          },
+          "blocks": {}
         },
         "q_4": {
           "type": "_faq-item",
@@ -178,7 +268,8 @@
             "question": "When will I get my order?",
             "answer": "<p>Your order arrives in 5 to 7 working days after you place it. This includes the time we need to prepare your artwork, and the delivery itself.<br>Once your order ships, we will send you a message with your tracking details. Our courier will call you before they arrive, so please keep your phone nearby.</p>",
             "open": false
-          }
+          },
+          "blocks": {}
         },
         "q_5": {
           "type": "_faq-item",
@@ -186,7 +277,8 @@
             "question": "How much does shipping cost?",
             "answer": "<p>Shipping costs 65 EGP.</p>",
             "open": false
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -201,10 +293,16 @@
         "layout": "split",
         "style": "lines",
         "heading": "Questions and answers",
+        "text": "<p>Can't find your answer? Message us on WhatsApp.</p>",
         "button_label": "Chat on WhatsApp",
         "show_whatsapp_icon": true,
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "size_heading": 100,
+        "size_text": 100,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     }
   },

@@ -28,7 +28,10 @@
         {%- endif -%}
         <h1 class="h1">{{ collection.title | escape }}</h1>
         {%- if section.settings.show_description and collection.description != blank -%}
-          <div class="page-title-block__desc rte">{{ collection.description }}</div>
+          <read-more class="read-more" style="--rm-lines: {{ section.settings.desc_lines }};">
+            <div class="page-title-block__desc rte read-more__body" id="CollectionDesc-{{ section.id }}">{{ collection.description }}</div>
+            <button type="button" class="read-more__toggle link" aria-expanded="false" aria-controls="CollectionDesc-{{ section.id }}" data-more="{{ 'collections.description.more' | t }}" data-less="{{ 'collections.description.less' | t }}" hidden>{{ 'collections.description.more' | t }}</button>
+          </read-more>
         {%- endif -%}
       </div>
       {%- if section.settings.show_image and collection.image -%}
@@ -562,7 +565,64 @@
       grid-template-areas: 'bar' 'products';
     }
   }
+  .read-more { display: block; }
+  .read-more .read-more__body { position: relative; }
+  .read-more.is-clamped .read-more__body {
+    max-height: calc(var(--rm-lines, 4) * 1.6em);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.4em), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2.4em), transparent);
+  }
+  .read-more.is-clamped .read-more__body > :first-child { margin-top: 0; }
+  .read-more__toggle {
+    margin-top: 10px;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 0.78em;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-heading, currentColor);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  [data-align="center"] .read-more__toggle { margin-inline: auto; display: block; }
 {% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('read-more')) {
+    customElements.define('read-more', class extends HTMLElement {
+      connectedCallback() {
+        this.body = this.querySelector('.read-more__body');
+        this.btn = this.querySelector('.read-more__toggle');
+        if (!this.body || !this.btn) return;
+        this.open = false;
+        this.btn.addEventListener('click', () => this.toggle());
+        this.measure();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.measure());
+        window.addEventListener('resize', () => { if (!this.open) this.measure(); });
+      }
+      measure() {
+        this.classList.add('is-clamped');
+        const overflows = this.body.scrollHeight > this.body.clientHeight + 4;
+        this.classList.toggle('is-clamped', overflows);
+        this.btn.hidden = !overflows;
+      }
+      toggle() {
+        this.open = !this.open;
+        this.classList.toggle('is-clamped', !this.open);
+        this.btn.setAttribute('aria-expanded', String(this.open));
+        this.btn.textContent = this.open ? this.btn.dataset.less : this.btn.dataset.more;
+        if (!this.open) {
+          const top = this.getBoundingClientRect().top;
+          if (top < 0) window.scrollBy({ top: top - 120 });
+        }
+      }
+    });
+  }
+{% endjavascript %}
 
 {% schema %}
 {
@@ -574,6 +634,7 @@
     { "type": "checkbox", "id": "show_title", "label": "Show title and description", "info": "Turn off when a Page intro section above shows them", "default": true },
     { "type": "checkbox", "id": "show_eyebrow", "label": "Show eyebrow", "default": true },
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "range", "id": "desc_lines", "label": "Description lines before See more", "info": "Longer descriptions show a See more button", "min": 2, "max": 15, "step": 1, "default": 4 },
     { "type": "checkbox", "id": "show_image", "label": "Show collection image", "default": false },
     { "type": "header", "content": "Grid" },
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },

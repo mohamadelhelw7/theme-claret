@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.9
+- **Collection description: See more.** Long descriptions (like an artist biography) show the first 4 lines with a soft fade and a See more button; See less folds it back. Short descriptions show in full with no button. Collection products section → Description lines before See more (2 to 15).
+- **Removed: the back to top button** (the round arrow with the scroll ring), with its setting, code and styles.
+- Includes your editor changes from the store export (announcement, footer, home page, product page).
+
 ## 1.7.8
 - **Fixed: the column buttons on the collection page did nothing**, on phones and computers. The section wrote its column count on the grid itself, which beat the shopper's pick. The section's columns are now the default the buttons override.
 

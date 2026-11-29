@@ -10,21 +10,24 @@
           "settings": {
             "heading": "Shop",
             "menu": "main-menu"
-          }
+          },
+          "blocks": {}
         },
         "menu_help": {
           "type": "_footer-menu",
           "settings": {
             "heading": "Help",
             "menu": "footer"
-          }
+          },
+          "blocks": {}
         },
         "follow": {
           "type": "_footer-text",
           "settings": {
             "heading": "Follow",
             "text": "<p><a href=\"https://www.instagram.com/artcellareg\">Instagram</a></p>"
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -33,8 +36,15 @@
         "follow"
       ],
       "settings": {
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "margin_top": "none",
+        "pad_top": 72,
+        "pad_bottom": 24,
+        "show_recent": true,
+        "recent_heading": "Recently *viewed*",
+        "recent_note": "Your last four paintings",
+        "recent_limit": 4,
+        "recent_size": 100,
         "wordmark": "Art *Cellar*",
         "show_signup": true,
         "signup_heading": "Join the list",
@@ -46,13 +56,9 @@
         "show_social": false,
         "show_payment_icons": true,
         "show_powered_by": false,
-        "pad_top": 72,
-        "pad_bottom": 24,
-        "show_recent": true,
-        "recent_heading": "Recently *viewed*",
-        "recent_note": "Your last four paintings",
-        "recent_limit": 4,
-        "recent_size": 100
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     },
     "popup": {
@@ -78,18 +84,36 @@
         "dismiss_label": "Not now"
       }
     },
+    "offer": {
+      "type": "offer-popup",
+      "settings": {
+        "enable": true,
+        "color_scheme": "scheme-1",
+        "eyebrow": "Special offer",
+        "heading": "Buy 2,\nget 1 free",
+        "text": "Choose any three artworks and the third one is on us. No code needed, it’s added automatically at checkout.",
+        "button_label": "Shop artworks",
+        "dismiss_label": "No thanks",
+        "free_label": "Free",
+        "frame": "mixed",
+        "scroll_percent": 40,
+        "seconds": 20,
+        "hide_days": 7,
+        "heading_size": 100,
+        "text_size": 100,
+        "pad_top": 56,
+        "pad_bottom": 44,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
+      }
+    },
     "tab_bar": {
       "type": "tab-bar",
       "settings": {
         "enable": false,
         "color_scheme": "scheme-2",
         "show_labels": true
-      }
-    },
-    "offer": {
-      "type": "offer-popup",
-      "settings": {
-        "enable": true
       }
     }
   },

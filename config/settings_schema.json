@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Claret",
-    "theme_version": "1.7.8",
+    "theme_version": "1.7.9",
     "theme_author": "Mohamed Elhelw",
     "theme_documentation_url": "https://github.com/mohamadelhelw7/theme-claret",
     "theme_support_url": "https://github.com/mohamadelhelw7/theme-claret"
@@ -1577,12 +1577,6 @@
         "type": "checkbox",
         "id": "photo_morph",
         "label": "Product photo flies from the card to the product page",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "back_to_top",
-        "label": "Back to top button with scroll progress",
         "default": true
       }
     ]

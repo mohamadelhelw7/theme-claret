@@ -7,8 +7,7 @@
     "accessibility": {
       "skip_to_content": "انتقل إلى المحتوى",
       "close": "إغلاق",
-      "loading": "جارٍ التحميل",
-      "back_to_top": "العودة للأعلى"
+      "loading": "جارٍ التحميل"
     },
     "errors": {
       "generic": "حدث خطأ ما. حاول مرة أخرى."
@@ -228,6 +227,10 @@
     "load_more": {
       "button": "عرض المزيد",
       "showing": "عرض {{ shown }} من {{ total }}"
+    },
+    "description": {
+      "more": "عرض المزيد",
+      "less": "عرض أقل"
     }
   },
   "cart": {
