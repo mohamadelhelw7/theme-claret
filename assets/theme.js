@@ -209,7 +209,95 @@
     return data;
   };
 
-  const afterAdd = (data) => {
+  // The last thing tapped, so the flight to the bag can start from the painting the shopper added
+  let lastTap = { el: null, at: 0 };
+  document.addEventListener('pointerdown', (event) => (lastTap = { el: event.target, at: Date.now() }), true);
+  document.addEventListener('submit', (event) => (lastTap = { el: event.submitter || event.target, at: Date.now() }), true);
+
+  // Added to the bag: a copy of the painting flies in an arc to the Bag in the header, then the Bag bumps
+  const flyToBag = () =>
+    new Promise((resolve) => {
+      const from = Date.now() - lastTap.at < 15000 ? lastTap.el : null;
+      if (!theme.cartFly || prefersReduced || !from || !from.isConnected || !document.body.animate) return resolve();
+      const bag = Array.from(document.querySelectorAll('[data-cart-open]')).find((el) => el.getClientRects().length);
+      // A header that slid away comes back; the flight aims at where its Bag will be once it is back
+      const header = document.querySelector('.header-section.header-hidden');
+      let bagEnd = bag ? bag.getBoundingClientRect() : null;
+      if (header) {
+        const headerTop = header.getBoundingClientRect().top;
+        header.classList.remove('header-hidden');
+        if (bagEnd) bagEnd = { left: bagEnd.left, top: bagEnd.top - headerTop, width: bagEnd.width, height: bagEnd.height };
+      }
+      const scope =
+        from.closest('product-info') || from.closest('.product-card, .upsell-item, .quick-view-modal') || from.closest('form, section') || from;
+      const art =
+        scope.querySelector('.fpro__frame:not([hidden]) .frame__art, .fpro__frame:not([hidden]) img') ||
+        scope.querySelector('.product-card__media img, .product-card__media .frame__art, .upsell-item__media img, img');
+      // From the painting when at least half of it is on screen, otherwise from the button that was tapped (the sticky bar, far down)
+      const onScreen = (el) => {
+        const r = el.getBoundingClientRect();
+        const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+        return r.width > 0 && seen >= r.height / 2;
+      };
+      const start = (art && onScreen(art) ? art : from).getBoundingClientRect();
+      // Quick view closes first so the flight is in sight; inside the open cart there is nothing to fly to
+      document.querySelectorAll('dialog.quick-view-modal[open]').forEach((dialog) => {
+        dialog.themeOpener = null;
+        closeModal(dialog);
+      });
+      if (document.querySelector('dialog[open]:not(.quick-view-modal)')) return resolve();
+      let fly;
+      if (art && art.tagName === 'IMG' && art.currentSrc) {
+        fly = document.createElement('img');
+        fly.src = art.currentSrc;
+        fly.alt = '';
+      } else {
+        fly = document.createElement('span');
+        fly.className = 'cart-fly--dot';
+      }
+      fly.classList.add('cart-fly');
+      const size = Math.min(start.width, start.height, 220) || 40;
+      const artBox = art ? art.getBoundingClientRect() : null;
+      const w = art ? Math.min(start.width, artBox.width, 220) : 18;
+      const h = art ? (artBox.height / Math.max(artBox.width, 1)) * w : 18;
+      Object.assign(fly.style, {
+        left: `${start.left + (start.width - w) / 2}px`,
+        top: `${start.top + (start.height - h) / 2}px`,
+        width: `${w}px`,
+        height: `${h || size}px`
+      });
+      document.body.appendChild(fly);
+      // Where the Bag will be once the header has slid back in (or the top corner if there is no Bag)
+      requestAnimationFrame(() => {
+        const end = bagEnd || { left: window.innerWidth - 40, top: 16, width: 24, height: 24 };
+        const box = fly.getBoundingClientRect();
+        const dx = end.left + end.width / 2 - (box.left + box.width / 2);
+        const dy = end.top + end.height / 2 - (box.top + box.height / 2);
+        const animation = fly.animate(
+          [
+            { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+            { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 60}px) scale(0.55)`, opacity: 1, offset: 0.45 },
+            { transform: `translate(${dx}px, ${dy}px) scale(0.08)`, opacity: 0.6 }
+          ],
+          { duration: 750, easing: 'cubic-bezier(0.5, 0, 0.3, 1)', fill: 'forwards' }
+        );
+        const done = () => {
+          fly.remove();
+          if (bag) {
+            bag.classList.remove('is-bumped');
+            void bag.offsetWidth;
+            bag.classList.add('is-bumped');
+            bag.addEventListener('animationend', () => bag.classList.remove('is-bumped'), { once: true });
+          }
+          resolve();
+        };
+        animation.onfinish = done;
+        animation.oncancel = done;
+      });
+    });
+
+  const afterAdd = async (data) => {
+    await flyToBag();
     document.dispatchEvent(new CustomEvent('cart:added', { detail: data }));
     if (theme.cartType === 'checkout') {
       window.location.href = '/checkout';

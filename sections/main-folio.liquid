@@ -238,8 +238,10 @@
 
       // Draw the frame at a true scale: 1 cm of wood and 0.3 cm of gap, the print at 80% of the wall
       render() {
+        const pad = getComputedStyle(this);
         const W = this.clientWidth;
-        const H = this.clientHeight;
+        // Padding is wall the painting keeps clear of (on phones, a strip of wall above it)
+        const H = this.clientHeight - parseFloat(pad.paddingTop || 0) - parseFloat(pad.paddingBottom || 0);
         if (!W || !H) return;
         const [w, h] = this.shape();
         const none = this.wood === 'none';
@@ -578,8 +580,11 @@
     }
   }
   @media (max-width: 749px) {
+    /* A strip of wall above the painting: the wall grows by it, so the painting keeps its size */
     .fpro__stage {
-      height: calc(var(--d) * 21 * var(--stage-scale-m, 1.2));
+      box-sizing: border-box;
+      padding-top: calc(var(--d) * 1.6);
+      height: calc(var(--d) * 21 * var(--stage-scale-m, 1.2) + var(--d) * 1.6);
     }
     .fpro {
       --gap-now: calc(var(--blocks-gap, 35px) * 0.6);

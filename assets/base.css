@@ -4195,3 +4195,26 @@ a.sec-head__side--quiet {
   flex: 1 1 auto;
   justify-content: var(--sec-jc);
 }
+
+/* Added to the bag: the painting flies to the Bag in the header, which gives a small bump when it lands */
+.cart-fly {
+  position: fixed;
+  z-index: 2147483000;
+  margin: 0;
+  pointer-events: none;
+  object-fit: cover;
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.35);
+  will-change: transform, opacity;
+}
+.cart-fly--dot {
+  border-radius: 50%;
+  background: var(--color-text);
+}
+.is-bumped {
+  animation: cart-bump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes cart-bump {
+  40% {
+    scale: 1.18;
+  }
+}

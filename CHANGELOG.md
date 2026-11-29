@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.7
+- **Added to the bag:** the painting flies in an arc to the Bag in the header, the Bag gives a small bump and the count goes up, then the cart opens. It starts from the painting (or from the button when the painting is scrolled away), brings back a header that slid away, and is skipped for shoppers who turn off motion. Theme settings → Cart → Show the painting flying to the bag when added.
+- **Product page on phones:** a strip of wall shows above the painting. The wall still touches the header line and the painting keeps its size; the wall is taller by the strip.
+
 ## 1.7.6
 - **Spotlight (New on the wall) keeps its scroll effect on phones, without the glitch.** 1.7.5 replaced it with a swipe row; that is undone. On phones the paintings now move with the scroll itself instead of on a 1-second timer, so a fast flick no longer leaves slides running behind the page. Computers are unchanged.
 

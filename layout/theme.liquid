@@ -98,6 +98,7 @@
           search: {{ routes.search_url | json }}
         },
         cartType: {{ settings.cart_type | json }},
+        cartFly: {{ settings.cart_fly | json }},
         product: {% if request.page_type == 'product' %}{{ product.handle | json }}{% else %}null{% endif %},
         moneyFormat: {{ money_format | json }},
         moneyTrim: {% if settings.currency_format == 'no_decimals' %}true{% else %}false{% endif %},

@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Claret",
-    "theme_version": "1.7.6",
+    "theme_version": "1.7.7",
     "theme_author": "Mohamed Elhelw",
     "theme_documentation_url": "https://github.com/mohamadelhelw7/theme-claret",
     "theme_support_url": "https://github.com/mohamadelhelw7/theme-claret"
@@ -1295,6 +1295,13 @@
           }
         ],
         "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_fly",
+        "label": "Show the painting flying to the bag when added",
+        "info": "The painting flies from the page to the Bag in the header, the count goes up, then the cart opens. Off for shoppers who turn off motion.",
+        "default": true
       },
       {
         "type": "checkbox",
