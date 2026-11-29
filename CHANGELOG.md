@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.6
+- **Spotlight (New on the wall) keeps its scroll effect on phones, without the glitch.** 1.7.5 replaced it with a swipe row; that is undone. On phones the paintings now move with the scroll itself instead of on a 1-second timer, so a fast flick no longer leaves slides running behind the page. Computers are unchanged.
+
 ## 1.7.4
 - **Product page on phones:** the wall starts right under the header line, with no white strip above it (the section's top padding no longer applies on phones; it still does on tablets and computers).
 - **Questions and answers in Claret's type:** the heading in the light serif, the questions in spaced small capitals like the product page rows, the answers in the body text.
