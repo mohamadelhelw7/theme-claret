@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.8
+- **Fixed: the column buttons on the collection page did nothing**, on phones and computers. The section wrote its column count on the grid itself, which beat the shopper's pick. The section's columns are now the default the buttons override.
+
 ## 1.7.7
 - **Added to the bag:** the painting flies in an arc to the Bag in the header, the Bag gives a small bump and the count goes up, then the cart opens. It starts from the painting (or from the button when the painting is scrolled away), brings back a header that slid away, and is skipped for shoppers who turn off motion. Theme settings → Cart → Show the painting flying to the bag when added.
 - **Product page on phones:** a strip of wall shows above the painting. The wall still touches the header line and the painting keeps its size; the wall is taller by the strip.

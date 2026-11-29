@@ -193,7 +193,7 @@
               class="product-grid product-grid--collection{% if section.settings.grid_style == 'salon' %} product-grid--salon{% endif %}"
               data-product-grid
               role="list"
-              style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }};"
+              style="--cols-d-default: {{ section.settings.columns_desktop }}; --cols-m-default: {{ section.settings.columns_mobile }};"
             >
               {%- for product in collection.products -%}
                 {%- if show_promo and forloop.index == section.settings.promo_position -%}
@@ -248,7 +248,7 @@
                     class="product-grid product-grid--collection load-more__ghosts"
                     role="presentation"
                     aria-hidden="true"
-                    style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }};"
+                    style="--cols-d-default: {{ section.settings.columns_desktop }}; --cols-m-default: {{ section.settings.columns_mobile }};"
                   >
                     {%- for i in (1..section.settings.columns_desktop) -%}
                       <li class="ghost-card"><span class="ghost-card__wall"><i></i></span><span class="ghost-card__line"></span><span class="ghost-card__line ghost-card__line--short"></span></li>

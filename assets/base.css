@@ -1804,6 +1804,12 @@ card-slider:not([data-scrollable]) .slider-buttons {
   }
 }
 
+/* The section's columns are the default; a shopper's pick with the column buttons (data-grid-*) overrides them */
+.product-grid--collection {
+  --cols-desktop: var(--cols-d-default, 4);
+  --cols-mobile: var(--cols-m-default, 2);
+}
+
 @media (min-width: 990px) {
   [data-grid-desktop='2'] .product-grid--collection {
     --cols-desktop: 2;
