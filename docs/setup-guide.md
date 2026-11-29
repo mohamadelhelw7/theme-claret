@@ -119,7 +119,7 @@ Everything has a size setting:
 
 ### Spotlight
 
-The section stays in place while the page scrolls, and paintings from a collection slide up onto a lit wall one at a time, each in its frame. On phones shoppers swipe the paintings instead, so the page always scrolls freely. Beside the wall, the painting's title, artist and price change with it, with a counter and a thin progress line.
+The section stays in place while the page scrolls, and paintings from a collection slide up onto a lit wall one at a time, each in its frame. Beside the wall, the painting's title, artist and price change with it, with a counter and a thin progress line.
 
 ### Promise band
 

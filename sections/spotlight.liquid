@@ -90,43 +90,23 @@
         this.count = this.querySelector('[data-spot-count]');
         this.total = this.items.length;
         this.on = -1;
-        this.wall = this.querySelector('.spot__wall');
-        // Phones: the paintings are a row to swipe and the page scrolls freely (pinning glitched on fast flicks)
-        this.phone = window.matchMedia('(max-width: 749px)');
         this.update = this.update.bind(this);
-        this.swipe = this.swipe.bind(this);
         window.addEventListener('scroll', this.update, { passive: true });
         window.addEventListener('resize', this.update, { passive: true });
-        this.wall?.addEventListener('scroll', this.swipe, { passive: true });
         this.update();
       }
 
       disconnectedCallback() {
         window.removeEventListener('scroll', this.update);
         window.removeEventListener('resize', this.update);
-        this.wall?.removeEventListener('scroll', this.swipe);
-      }
-
-      swipe() {
-        if (!this.phone.matches || !this.wall || !this.total) return;
-        const width = this.wall.clientWidth || 1;
-        const idx = Math.max(0, Math.min(this.total - 1, Math.round(Math.abs(this.wall.scrollLeft) / width)));
-        this.show(idx, (idx + 1) / this.total);
       }
 
       update() {
         if (!this.section || !this.total) return;
-        if (this.phone.matches) {
-          this.swipe();
-          return;
-        }
         const box = this.section.getBoundingClientRect();
         const room = box.height - this.offsetHeight;
         const p = room > 0 ? Math.max(0, Math.min(1, -box.top / room)) : 0;
-        this.show(Math.min(this.total - 1, Math.floor(p * this.total * 0.999)), p);
-      }
-
-      show(idx, p) {
+        const idx = Math.min(this.total - 1, Math.floor(p * this.total * 0.999));
         this.section.style.setProperty('--sp', p.toFixed(3));
         if (idx === this.on) return;
         this.on = idx;
@@ -272,37 +252,18 @@
     }
   }
   @media (max-width: 749px) {
-    /* Phones: no pinning. The paintings are a row to swipe, one per screen width; the title and counter follow */
     .spot {
-      height: auto;
+      height: calc(100svh + var(--n) * 38svh);
     }
     .spot__sticky {
-      position: static;
       grid-template-columns: minmax(0, 1fr);
-      align-content: start;
+      align-content: center;
       gap: 18px;
-      height: auto;
+      height: 100svh;
     }
     .spot__wall {
       order: -1;
-      display: flex;
-      align-items: center;
       height: calc(50svh * var(--wall-scale, 1));
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-    .spot__wall::-webkit-scrollbar {
-      display: none;
-    }
-    .spot__wall > .spot__item {
-      flex: none;
-      margin-inline: calc((100cqi - var(--fx)) / 2);
-      scroll-snap-align: center;
-      scroll-snap-stop: always;
-      translate: none;
-      transition: none;
     }
     .spot__title {
       font-size: calc(2rem * var(--title-scale, 1));

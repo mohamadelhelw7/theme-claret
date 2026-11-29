@@ -1,8 +1,5 @@
 # Changelog
 
-## 1.7.5
-- **Spotlight (New on the wall) on phones:** the paintings are a row to swipe instead of a section that holds the page while you scroll. A fast flick on a phone made the pinned section glitch and pull the page back. The title, counter and progress line follow the swipe. Computers keep the scroll effect.
-
 ## 1.7.4
 - **Product page on phones:** the wall starts right under the header line, with no white strip above it (the section's top padding no longer applies on phones; it still does on tablets and computers).
 - **Questions and answers in Claret's type:** the heading in the light serif, the questions in spaced small capitals like the product page rows, the answers in the body text.
