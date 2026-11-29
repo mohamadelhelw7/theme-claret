@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Claret",
-    "theme_version": "1.7.1",
+    "theme_version": "1.7.2",
     "theme_author": "Mohamed Elhelw",
     "theme_documentation_url": "https://github.com/mohamadelhelw7/theme-claret",
     "theme_support_url": "https://github.com/mohamadelhelw7/theme-claret"
@@ -1362,6 +1362,17 @@
         "default": 1
       },
       {
+        "type": "select",
+        "id": "gift_count",
+        "label": "What counts toward the offer",
+        "options": [
+          { "value": "sized", "label": "Paintings only (products with a Size option)" },
+          { "value": "all", "label": "Every product" }
+        ],
+        "default": "sized",
+        "info": "Paintings are the products with an option named in Theme settings → Product cards → Size option names. Hangers and hanging kits don't count."
+      },
+      {
         "type": "checkbox",
         "id": "gift_show_empty",
         "label": "Show the offer when the cart is empty",
@@ -1376,8 +1387,8 @@
       {
         "type": "text",
         "id": "gift_exclude",
-        "label": "Products that don't count",
-        "info": "Product handles separated by commas, for example a hanging kit. The handle is the last part of the product's address.",
+        "label": "Also leave out",
+        "info": "Product handles separated by commas. The handle is the last part of the product's address.",
         "default": "double-face-hanger"
       },
       {

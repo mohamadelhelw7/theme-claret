@@ -1,7 +1,7 @@
 {% doc %}
   The Buy 2, get 1 free progress bar, from Art Cellar's Atelier theme, in Claret's look: a message, then a line
-  with a step for each painting and a gift at the end. It counts the paintings in the cart (products listed under
-  Products that don't count are left out) and starts again after each free one. It only shows progress: the real
+  with a step for each painting and a gift at the end. It counts only the paintings in the cart: products with a Size
+  option (hangers and hanging kits never count), less the products listed under Products that don't count and starts again after each free one. It only shows progress: the real
   discount comes from an automatic discount in Shopify admin. Settings are in Theme settings → Cart.
 
   @param {string} [place] - drawer or page
@@ -16,11 +16,33 @@
     assign gp_show = false
   endif
   assign gp_exclude = settings.gift_exclude | downcase | remove: ' ' | split: ','
+  assign gp_size_names = settings.size_option_names | downcase | split: ','
   assign gp_count = 0
   for item in cart.items
-    unless gp_exclude contains item.product.handle
+    assign gp_handle = item.product.handle | downcase
+    if gp_exclude contains gp_handle
+      continue
+    endif
+    comment
+      Paintings only: a product counts when it has a Size option (Theme settings → Product cards → Size option
+      names). Hangers, hooks and hanging kits have no painting sizes, so they never count.
+    endcomment
+    assign gp_is_art = true
+    if settings.gift_count != 'all'
+      assign gp_is_art = false
+      for gp_option in item.product.options
+        assign gp_option_name = gp_option | downcase | strip
+        for gp_name in gp_size_names
+          assign gp_name_clean = gp_name | strip
+          if gp_name_clean != blank and gp_option_name == gp_name_clean
+            assign gp_is_art = true
+          endif
+        endfor
+      endfor
+    endif
+    if gp_is_art
       assign gp_count = gp_count | plus: item.quantity
-    endunless
+    endif
   endfor
   if gp_count == 0 and settings.gift_show_empty == false
     assign gp_show = false

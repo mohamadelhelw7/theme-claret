@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.2
+- **Buy 2, get 1 free bar counts paintings only.** It counted every product except the handles in a list (only `double-face-hanger`, from Atelier), so other hangers counted as artworks. Now only products with a Size option count; hangers and hanging kits never do. **What counts toward the offer** in Theme settings → Cart can switch back to every product, and **Also leave out** takes handles.
+- **No "You may also like" in the cart:** off in the cart drawer and on the cart page (**Suggest products in the cart** and **Suggest products on the cart page** turn them back on).
+
 ## 1.7.1
 - **Hanging guide: two thirds is two thirds.** The size finder took the size closest to two thirds, which could go well over it (a set of three at 86% of a 220 cm sofa). It now takes the largest sizes that stay within two thirds and leaves out suggestions under about half. In the tips, the sofa's arms are as high as its back, so art at two thirds of the sofa reads as two thirds, and the set of three is two thirds wide.
 - **Hanging guide: drawn paintings**, the same ones as in the Size guide (The Kiss, Starry Night, The Great Wave, Sunflowers and more), in the tips and the size finder. **Paintings in the drawings** switches back to your own paintings.
