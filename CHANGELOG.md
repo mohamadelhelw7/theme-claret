@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.4
+- **Product page on phones:** the wall starts right under the header line, with no white strip above it (the section's top padding no longer applies on phones; it still does on tablets and computers).
+- **Questions and answers in Claret's type:** the heading in the light serif, the questions in spaced small capitals like the product page rows, the answers in the body text.
+- **Product page questions:** your five questions (painted or printed, custom size, custom artwork, delivery time, shipping cost). The WhatsApp links use the number in Theme settings.
+- **Menu button on phones:** the menu now moves out of the sliding sticky header when it opens. iPhone Safari could leave a popup inside the moving header unopenable.
+
 ## 1.7.3
 - **Thinner lines:** the line under the header and the line along the top of the footer are 1px (they were 2px and 3px).
 - **Size guide link on the product page opens the Size guide page**, on the painting's own sizes and photo (`/pages/size-guide?product=<handle>`). New block settings: **Size guide opens** (the page, or the old popup) and **Size guide page**. Without a Size guide page the popup shows.

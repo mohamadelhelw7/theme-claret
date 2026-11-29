@@ -151,32 +151,40 @@
         "q_1": {
           "type": "_faq-item",
           "settings": {
-            "question": "Which size should I choose?",
-            "answer": "<p>Open the size guide next to the sizes. Add your own fit notes here, for example whether a piece runs large.</p>",
+            "question": "Are the artworks painted or printed?",
+            "answer": "<p>Our artworks are high-quality prints, not hand-painted originals. Each one is printed on cotton canvas with detailed, true-to-life colors comes with a 100% wooden frame. We choose famous artworks from art history and bring them to your wall at a fair price. Painted originals can cost thousands, but a print gives you the same beautiful image for a fraction of that.</p>",
             "open": true
           }
         },
         "q_2": {
           "type": "_faq-item",
           "settings": {
-            "question": "How do I care for my clothes?",
-            "answer": "<p>Add washing and care instructions for your pieces.</p>",
+            "question": "Can you make a custom size?",
+            "answer": "<p>Yes, we can make most artworks in a custom size. Our standard sizes are listed on each product page. If you need something different, message us on WhatsApp with the artwork name and the size you want, to chat click <a href=\"https://wa.me/whatsapp\" target=\"_blank\" rel=\"noopener\">here.</a></p>",
             "open": false
           }
         },
         "q_3": {
           "type": "_faq-item",
           "settings": {
-            "question": "How long does delivery take?",
-            "answer": "<p>Add your delivery times and the areas you ship to.</p>",
+            "question": "Can I order a custom artwork?",
+            "answer": "<p>Yes, Send us your own image, photo, or idea, and we will print it on cotton canvas with the same quality as our other pieces. Message us on WhatsApp <a href=\"https://wa.me/whatsapp\" target=\"_blank\" rel=\"noopener\">here.</a></p>",
             "open": false
           }
         },
         "q_4": {
           "type": "_faq-item",
           "settings": {
-            "question": "Can I return or exchange an item?",
-            "answer": "<p>Add your return and exchange policy, or link to your refund policy page.</p>",
+            "question": "When will I get my order?",
+            "answer": "<p>Your order arrives in 5 to 7 working days after you place it. This includes the time we need to prepare your artwork, and the delivery itself.<br>Once your order ships, we will send you a message with your tracking details. Our courier will call you before they arrive, so please keep your phone nearby.</p>",
+            "open": false
+          }
+        },
+        "q_5": {
+          "type": "_faq-item",
+          "settings": {
+            "question": "How much does shipping cost?",
+            "answer": "<p>Shipping costs 65 EGP.</p>",
             "open": false
           }
         }
@@ -185,7 +193,8 @@
         "q_1",
         "q_2",
         "q_3",
-        "q_4"
+        "q_4",
+        "q_5"
       ],
       "settings": {
         "color_scheme": "scheme-1",

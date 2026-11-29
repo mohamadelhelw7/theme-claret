@@ -591,6 +591,10 @@
     .fpro__info {
       padding-top: 0;
     }
+    /* The wall starts right under the header line, with no white strip above it */
+    product-info.fpro[data-pad] {
+      padding-top: 0;
+    }
     /* Phones have their own title and price sizes (Title size on phones, Price size on phones) */
     .fpro__title {
       font-size: calc(var(--d) * 2.6 * var(--heading-scale, 1) * var(--sec-h, 1) * var(--title-scale-m, 0.75));

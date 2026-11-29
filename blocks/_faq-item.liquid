@@ -1,5 +1,6 @@
 {% doc %}
-  Renders one expandable question and answer using details and summary.
+  Renders one expandable question and answer using details and summary. A link to https://wa.me/whatsapp in the
+  answer opens a WhatsApp chat with the number in Theme settings.
 
   @example
   {% content_for 'block', type: '_faq-item', id: 'faq' %}
@@ -10,7 +11,14 @@
     {{ block.settings.question | escape }}
     <span class="faq-item__icon" aria-hidden="true">{% render 'icon', icon: 'plus' %}</span>
   </summary>
-  <div class="faq-item__answer rte">{{ block.settings.answer }}</div>
+  {%- liquid
+    assign faq_answer = block.settings.answer
+    if settings.whatsapp_number != blank
+      assign faq_wa = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | prepend: 'https://wa.me/'
+      assign faq_answer = faq_answer | replace: 'https://wa.me/whatsapp', faq_wa
+    endif
+  -%}
+  <div class="faq-item__answer rte">{{ faq_answer }}</div>
 </details>
 
 {% stylesheet %}

@@ -81,6 +81,12 @@
 
   const openModal = (dialog, opener) => {
     if (!dialog || dialog.open) return;
+    // A popup inside the sticky header (the menu) moves to the end of the page first: the header slides away with
+    // translate, and iPhone Safari can leave a popup inside a moving element unopenable or out of sight.
+    if (dialog.parentElement !== document.body && dialog.closest('.header-section, header')) {
+      document.querySelectorAll(`body > dialog[id="${dialog.id}"]`).forEach((old) => old !== dialog && old.remove());
+      document.body.appendChild(dialog);
+    }
     dialog.themeOpener = opener || document.activeElement;
     dialog.classList.remove('is-closing');
     dialog.showModal();
