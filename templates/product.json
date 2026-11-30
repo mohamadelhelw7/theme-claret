@@ -304,10 +304,15 @@
         "sec_heading_font": "default",
         "sec_text_font": "default"
       }
+    },
+    "hang": {
+      "type": "hang-tips",
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "hang",
     "recommendations",
     "faq"
   ]

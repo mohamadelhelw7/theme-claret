@@ -1,0 +1,41 @@
+{% doc %}
+  A thin line across the footer, to separate groups of menus and text. In a side-by-side footer it takes a whole row.
+
+  @example
+  {% content_for 'block', type: '_footer-divider', id: 'divider' %}
+{% enddoc %}
+
+<div class="footer-divider" style="--div-w: {{ block.settings.thickness }}px; --div-pt: {{ block.settings.pad_top }}px; --div-pb: {{ block.settings.pad_bottom }}px; --div-o: {{ block.settings.strength | divided_by: 100.0 }};" {{ block.shopify_attributes }}>
+  <hr class="footer-divider__line">
+</div>
+
+{% stylesheet %}
+  .footer-divider {
+    padding: var(--div-pt, 0px) 0 var(--div-pb, 0px);
+  }
+  .footer-divider__line {
+    margin: 0;
+    border: 0;
+    border-top: var(--div-w, 1px) solid color-mix(in srgb, var(--color-text) calc(var(--div-o, 0.2) * 100%), transparent);
+  }
+  @media (max-width: 749px) {
+    .footer-divider {
+      padding: calc(var(--div-pt, 0px) * 0.6) 0 calc(var(--div-pb, 0px) * 0.6);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Divider",
+  "tag": null,
+  "settings": [
+    { "type": "range", "id": "thickness", "label": "Line thickness", "min": 1, "max": 4, "step": 1, "unit": "px", "default": 1 },
+    { "type": "range", "id": "strength", "label": "Line strength", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 20 },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "pad_top", "label": "Top", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Divider" }]
+}
+{% endschema %}

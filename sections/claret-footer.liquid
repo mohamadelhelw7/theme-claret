@@ -8,7 +8,7 @@
   assign footer_word = section.settings.wordmark | default: shop.name
 -%}
 
-<footer data-align="{{ section.settings.sec_text_align }}" class="cfoot color-{{ section.settings.color_scheme }}" data-pad style="{%- if section.settings.sec_heading_font != 'default' %} --font-heading: var(--ff-{{ section.settings.sec_heading_font }});{% endif -%}{%- if section.settings.sec_text_font != 'default' %} --font-body: var(--ff-{{ section.settings.sec_text_font }});{% endif %} --footer-mt: var(--space-{{ section.settings.margin_top }}); --footer-cols: {{ section.settings.columns }}; --pt: {{ section.settings.pad_top }}px; --pb: {{ section.settings.pad_bottom }}px;">
+<footer data-align="{{ section.settings.sec_text_align }}" class="cfoot color-{{ section.settings.color_scheme }}" data-pad style="{%- if section.settings.sec_heading_font != 'default' %} --font-heading: var(--ff-{{ section.settings.sec_heading_font }});{% endif -%}{%- if section.settings.sec_text_font != 'default' %} --font-body: var(--ff-{{ section.settings.sec_text_font }});{% endif %} --footer-mt: var(--space-{{ section.settings.margin_top }}); --footer-cols: {{ section.settings.columns }}; --cols-gap: {{ section.settings.blocks_gap | divided_by: 100.0 }}; --pt: {{ section.settings.pad_top }}px; --pb: {{ section.settings.pad_bottom }}px;">
   <div class="page-width">
     <div class="cfoot__top">
       {%- if section.settings.show_recent -%}
@@ -106,7 +106,7 @@
       {%- endif -%}
     </div>
 
-    <div class="cfoot__cols">
+    <div class="cfoot__cols cfoot__cols--{{ section.settings.blocks_layout }}">
       {% content_for 'blocks' %}
     </div>
 
@@ -314,9 +314,16 @@
   .cfoot__cols {
     display: grid;
     grid-template-columns: repeat(var(--footer-cols, 4), minmax(0, 1fr));
-    gap: calc(var(--d) * 2);
+    gap: calc(var(--d) * 2 * var(--cols-gap, 1));
     padding: calc(var(--d) * 1.6) 0 calc(var(--d) * 2.4);
     border-top: 1px solid var(--color-border);
+  }
+  /* Stacked: every block on its own line, at every width */
+  .cfoot__cols--stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cfoot__cols .footer-divider {
+    grid-column: 1 / -1;
   }
   .cfoot__cols .footer-menu,
   .cfoot__cols .footer-text {
@@ -389,6 +396,9 @@
     .cfoot__cols {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .cfoot__cols--stack {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .cfoot__word {
       font-size: calc(var(--d) * 2.6);
     }
@@ -400,8 +410,8 @@
   "name": "Claret footer",
   "tag": "div",
   "class": "claret-footer-section",
-  "max_blocks": 6,
-  "blocks": [{ "type": "_footer-brand" }, { "type": "_footer-menu" }, { "type": "_footer-text" }],
+  "max_blocks": 16,
+  "blocks": [{ "type": "_footer-brand" }, { "type": "_footer-menu" }, { "type": "_footer-text" }, { "type": "_footer-divider" }],
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     {
@@ -434,7 +444,19 @@
     { "type": "text", "id": "signup_heading", "label": "Heading", "default": "Join the list" },
     { "type": "richtext", "id": "signup_text", "label": "Text", "default": "<p>New paintings and offers, by email.</p>" },
     { "type": "header", "content": "Menus" },
-    { "type": "range", "id": "columns", "label": "Columns on computers", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "paragraph", "content": "Add as many Menu, Text and Divider blocks as you like, and drag them into any order." },
+    {
+      "type": "select",
+      "id": "blocks_layout",
+      "label": "Arrange blocks",
+      "options": [
+        { "value": "columns", "label": "Side by side" },
+        { "value": "stack", "label": "Stacked" }
+      ],
+      "default": "columns"
+    },
+    { "type": "range", "id": "columns", "label": "Columns on computers", "info": "With Side by side. Phones show 2.", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "blocks_gap", "label": "Gap between blocks", "min": 0, "max": 300, "step": 10, "unit": "%", "default": 100 },
     { "type": "header", "content": "Bottom line" },
     { "type": "checkbox", "id": "show_policies", "label": "Show policy links", "default": true },
     { "type": "checkbox", "id": "show_localization", "label": "Show the language selector", "default": false },

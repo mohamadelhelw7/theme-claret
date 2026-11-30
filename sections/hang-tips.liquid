@@ -1,0 +1,315 @@
+{%- comment -%}
+  Hang it right: the two main rules from the Hanging guide, for the product page. Size (the painting about two
+  thirds of the sofa) and height (15 to 25 cm above it), each drawn as the mistake beside the right way, with this
+  product's own painting in the drawings. A link leads to the full Hanging guide page.
+{%- endcomment -%}
+
+{%- liquid
+  assign ht_img = nil
+  assign ht_draw = 'kiss'
+  assign ht_draw2 = 'starry'
+  if section.settings.art_source == 'product' and product.featured_media
+    assign ht_img = product.featured_media
+    assign ht_draw = ''
+    assign ht_draw2 = ''
+  endif
+  if section.settings.frame == 'mixed'
+    assign ht_w1 = 'oak'
+    assign ht_w2 = 'espresso'
+  else
+    assign ht_w1 = section.settings.frame
+    assign ht_w2 = section.settings.frame
+  endif
+  assign ht_link = section.settings.link_page.url
+  if ht_link == blank
+    assign ht_link = pages['hanging-guide'].url
+  endif
+  assign ht_mistake = 'sections.hanging_guide.mistake' | t
+  assign ht_correct = 'sections.hanging_guide.correct' | t
+  assign ht_size_m = section.settings.size_measure | strip
+  assign ht_height_m = section.settings.height_measure | strip
+
+  comment
+    Drawing boxes as left, bottom, width, height in % of a 4:3 wall. Drawn paintings use the guide's boxes. The
+    product's painting keeps its own shape: height = width / (0.75 x ratio), kept low enough to fit the wall.
+  endcomment
+  assign b_sbad = '45,40,10,13'
+  assign b_sgood = '30,38,40,26'
+  assign d_sgood = 'left: 30%; width: 40%; bottom: 69%;'
+  assign b_hbad = '40,66,20,22'
+  assign b_hgood = '40,40,20,22'
+  assign d_hgood = 'left: 63%; bottom: 28%; height: 12%;'
+  if ht_img
+    assign r = ht_img.aspect_ratio | default: 0.75 | times: 0.75
+    assign w = 10.0
+    assign h = w | divided_by: r | round: 1
+    assign l = 50 | minus: 5.0
+    assign b_sbad = l | append: ',40,' | append: w | append: ',' | append: h
+    assign w = 40.0
+    assign h = w | divided_by: r
+    if h > 52
+      assign h = 52.0
+      assign w = h | times: r
+    endif
+    assign w = w | round: 1
+    assign h = h | round: 1
+    assign l = w | divided_by: 2.0 | minus: 50 | abs | round: 1
+    assign sb = 31
+    if h < 30
+      assign sb = 38
+    endif
+    assign b_sgood = l | append: ',' | append: sb | append: ',' | append: w | append: ',' | append: h
+    assign dt = sb | plus: h | plus: 4
+    assign d_sgood = 'left: ' | append: l | append: '%; width: ' | append: w | append: '%; bottom: ' | append: dt | append: '%;'
+    assign w = 20.0
+    assign h = w | divided_by: r
+    if h > 34
+      assign h = 34.0
+      assign w = h | times: r
+    endif
+    assign w = w | round: 1
+    assign h = h | round: 1
+    assign l = w | divided_by: 2.0 | minus: 50 | abs | round: 1
+    assign hb = 94 | minus: h | round: 1
+    assign b_hbad = l | append: ',' | append: hb | append: ',' | append: w | append: ',' | append: h
+    assign b_hgood = l | append: ',38,' | append: w | append: ',' | append: h
+    assign dl = l | plus: w | plus: 3
+    assign d_hgood = 'left: ' | append: dl | append: '%; bottom: 28%; height: 10%;'
+  endif
+-%}
+
+{%- capture ht_sofa -%}
+  <i style="left:0;right:0;top:0;height:56%;background:#E2E2E2;border-radius:8px 8px 2px 2px"></i>
+  <i style="left:0;width:8%;top:0;height:88%;background:#D4D4D4;border-radius:8px 8px 2px 2px"></i>
+  <i style="right:0;width:8%;top:0;height:88%;background:#D4D4D4;border-radius:8px 8px 2px 2px"></i>
+  <i style="left:8.5%;width:41.25%;top:42%;height:30%;background:#EDEDED;border-radius:4px"></i>
+  <i style="left:50.25%;width:41.25%;top:42%;height:30%;background:#EDEDED;border-radius:4px"></i>
+  <i style="left:8%;right:8%;top:72%;height:16%;background:#D4D4D4"></i>
+  <i style="left:5%;width:1.5%;top:88%;height:12%;background:#262626"></i>
+  <i style="right:5%;width:1.5%;top:88%;height:12%;background:#262626"></i>
+{%- endcapture -%}
+
+{%- capture ht_bad_badge -%}
+  <span class="thg__badge thg__badge--bad" aria-hidden="true">
+    <svg viewBox="0 0 10 10"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.4"/></svg>
+    {{- section.settings.mistake_label | escape -}}
+  </span>
+{%- endcapture -%}
+{%- capture ht_good_badge -%}
+  <span class="thg__badge thg__badge--good" aria-hidden="true">
+    <svg viewBox="0 0 11 10"><path d="M1 5.2l3 3L10 1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    {{- section.settings.correct_label | escape -}}
+  </span>
+{%- endcapture -%}
+
+{% render 'hang-styles' %}
+
+<div
+  class="thg hangt color-{{ section.settings.color_scheme }}"
+  id="hangt-{{ section.id }}"
+  data-align="{{ section.settings.sec_text_align }}"
+  style="{%- if section.settings.sec_heading_font != 'default' %} --font-heading: var(--ff-{{ section.settings.sec_heading_font }});{% endif -%}{%- if section.settings.sec_text_font != 'default' %} --font-body: var(--ff-{{ section.settings.sec_text_font }});{% endif %} --thg-max: {{ section.settings.max_width }}px; --thg-wall: {{ section.settings.wall_color }}; --pt: {{ section.settings.pad_top }}px; --pb: {{ section.settings.pad_bottom }}px; --head-scale: {{ section.settings.heading_size | divided_by: 100.0 }}; --text-scale: {{ section.settings.text_size | divided_by: 100.0 }};"
+>
+  <div class="thg__inner">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.intro != blank -%}
+      <div class="thg__head">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="thg__label thg__label--muted">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="thg__title hangt__title">{% render 'accent-text', text: section.settings.heading %}</h2>
+        {%- endif -%}
+        {%- if section.settings.intro != blank -%}
+          <div class="thg__intro">{{ section.settings.intro }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="hangt__cols">
+      <article class="thg__tip">
+        <div class="thg__tip-head">
+          <span class="thg__num">01</span>
+          <h3 class="thg__tip-title">{{ section.settings.size_title | escape }}</h3>
+        </div>
+        <div class="thg__pair">
+          <figure class="thg__fig">
+            {{ ht_bad_badge }}
+            <div class="thg__scene" role="img" aria-label="{{ ht_mistake | append: ': ' | append: section.settings.size_mistake | escape }}">
+              {% render 'hang-frame', box: b_sbad, wood: ht_w1, image: ht_img, index: 1, drawing: ht_draw %}
+              <div class="thg__sofa" aria-hidden="true">{{ ht_sofa }}</div>
+              <span class="thg__floor" aria-hidden="true"></span>
+            </div>
+            {%- if section.settings.size_mistake != blank -%}<figcaption class="thg__cap">{{ section.settings.size_mistake | escape }}</figcaption>{%- endif -%}
+          </figure>
+          <figure class="thg__fig">
+            {{ ht_good_badge }}
+            <div class="thg__scene" role="img" aria-label="{{ ht_correct | append: ': ' | append: section.settings.size_correct | escape }}">
+              {% render 'hang-frame', box: b_sgood, wood: ht_w1, image: ht_img, index: 1, drawing: ht_draw %}
+              {%- if ht_size_m != blank -%}<span class="thg__hdim" style="{{ d_sgood }}"><b>{{ ht_size_m | escape }}</b></span>{%- endif -%}
+              <div class="thg__sofa" aria-hidden="true">{{ ht_sofa }}</div>
+              <span class="thg__floor" aria-hidden="true"></span>
+            </div>
+            {%- if section.settings.size_correct != blank -%}<figcaption class="thg__cap">{{ section.settings.size_correct | escape }}</figcaption>{%- endif -%}
+          </figure>
+        </div>
+      </article>
+
+      <article class="thg__tip">
+        <div class="thg__tip-head">
+          <span class="thg__num">02</span>
+          <h3 class="thg__tip-title">{{ section.settings.height_title | escape }}</h3>
+        </div>
+        <div class="thg__pair">
+          <figure class="thg__fig">
+            {{ ht_bad_badge }}
+            <div class="thg__scene" role="img" aria-label="{{ ht_mistake | append: ': ' | append: section.settings.height_mistake | escape }}">
+              {% render 'hang-frame', box: b_hbad, wood: ht_w2, image: ht_img, index: 2, drawing: ht_draw2 %}
+              <div class="thg__sofa" aria-hidden="true">{{ ht_sofa }}</div>
+              <span class="thg__floor" aria-hidden="true"></span>
+            </div>
+            {%- if section.settings.height_mistake != blank -%}<figcaption class="thg__cap">{{ section.settings.height_mistake | escape }}</figcaption>{%- endif -%}
+          </figure>
+          <figure class="thg__fig">
+            {{ ht_good_badge }}
+            <div class="thg__scene" role="img" aria-label="{{ ht_correct | append: ': ' | append: section.settings.height_correct | escape }}">
+              {% render 'hang-frame', box: b_hgood, wood: ht_w2, image: ht_img, index: 2, drawing: ht_draw2 %}
+              {%- if ht_height_m != blank -%}<span class="thg__vdim" style="{{ d_hgood }}"><b>{{ ht_height_m | escape }}</b></span>{%- endif -%}
+              <div class="thg__sofa" aria-hidden="true">{{ ht_sofa }}</div>
+              <span class="thg__floor" aria-hidden="true"></span>
+            </div>
+            {%- if section.settings.height_correct != blank -%}<figcaption class="thg__cap">{{ section.settings.height_correct | escape }}</figcaption>{%- endif -%}
+          </figure>
+        </div>
+      </article>
+    </div>
+
+    {%- if section.settings.link_label != blank and ht_link != blank -%}
+      <div class="hangt__more">
+        <a class="hangt__link" href="{{ ht_link }}">{{ section.settings.link_label | escape }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  /* Hang it right: as designed, the heading, captions and link are centred */
+  .hangt .thg__head { align-items: var(--sec-ai, center); text-align: var(--sec-ta, center); }
+  .hangt__title { font-size: calc(var(--d) * 2.4 * var(--heading-scale, 1) * var(--head-scale, 1)); line-height: 1.05; text-wrap: balance; }
+  .hangt .thg__cap { text-align: var(--sec-ta, center); }
+  .hangt__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--d) * 2.6); }
+  .hangt__more { display: flex; justify-content: var(--sec-jc, center); margin-top: calc(var(--d) * 2.2); }
+  .hangt__link {
+    font: 500 calc(var(--d) * 0.66) / 1.3 var(--font-body);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  @media (max-width: 749px) {
+    .hangt__cols { grid-template-columns: minmax(0, 1fr); gap: calc(var(--d) * 2.4); }
+    .hangt__title { font-size: calc(var(--d) * 1.9 * var(--heading-scale, 1) * var(--head-scale, 1)); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hang it right",
+  "tag": "section",
+  "class": "hang-tips-section",
+  "settings": [
+    { "type": "header", "content": "Top" },
+    { "type": "text", "id": "eyebrow", "label": "Small title", "default": "Hang it right" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Put a word between *stars* to set it in italics", "default": "The right *size*, at the right *height*" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "header", "content": "Drawings" },
+    { "type": "text", "id": "mistake_label", "label": "Mistake label", "default": "Avoid" },
+    { "type": "text", "id": "correct_label", "label": "Right way label", "default": "Do this" },
+    {
+      "type": "select",
+      "id": "art_source",
+      "label": "Painting in the drawings",
+      "options": [
+        { "value": "product", "label": "This product's painting" },
+        { "value": "drawn", "label": "Drawn paintings, as in the Size guide" }
+      ],
+      "default": "drawn"
+    },
+    {
+      "type": "select",
+      "id": "frame",
+      "label": "Frames in the drawings",
+      "options": [
+        { "value": "mixed", "label": "Mixed woods" },
+        { "value": "oak", "label": "Oak" },
+        { "value": "umber", "label": "Umber" },
+        { "value": "espresso", "label": "Espresso" },
+        { "value": "black", "label": "Black" },
+        { "value": "none", "label": "No frame" }
+      ],
+      "default": "mixed"
+    },
+    { "type": "header", "content": "Size" },
+    { "type": "text", "id": "size_title", "label": "Title", "default": "Size" },
+    { "type": "textarea", "id": "size_mistake", "label": "Mistake text", "default": "A small piece gets lost above a big sofa." },
+    { "type": "textarea", "id": "size_correct", "label": "Right way text", "default": "Choose art about ⅔ of the sofa's width. For bigger walls, try a set of 2 or 3." },
+    { "type": "text", "id": "size_measure", "label": "Measurement label", "default": "⅔ of sofa" },
+    { "type": "header", "content": "Height" },
+    { "type": "text", "id": "height_title", "label": "Title", "default": "Height" },
+    { "type": "textarea", "id": "height_mistake", "label": "Mistake text", "default": "The art floats near the ceiling and looks disconnected from the room." },
+    { "type": "textarea", "id": "height_correct", "label": "Right way text", "default": "Hang it 15–25 cm above the sofa, so the art and sofa feel like one group." },
+    { "type": "text", "id": "height_measure", "label": "Measurement label", "default": "15–25 cm" },
+    { "type": "header", "content": "Link" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "The full hanging guide" },
+    { "type": "page", "id": "link_page", "label": "Link to page", "info": "Empty: your page with the handle hanging-guide" },
+    { "type": "header", "content": "Look" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "color", "id": "wall_color", "label": "Wall color in the drawings", "default": "#F1F1F0" },
+    { "type": "range", "id": "max_width", "label": "Content width", "min": 900, "max": 1600, "step": 20, "unit": "px", "default": 1240 },
+    { "type": "header", "content": "Sizes" },
+    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 50, "max": 160, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "text_size", "label": "Text size", "min": 70, "max": 150, "step": 5, "unit": "%", "default": 100 },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "pad_top", "label": "Top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 48 },
+    { "type": "header", "content": "Text" },
+    {
+      "type": "select", "id": "sec_text_align", "label": "Text alignment", "info": "The heading, captions and link. Mirrors on Arabic pages.",
+      "options": [
+        { "value": "default", "label": "As designed" },
+        { "value": "start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select", "id": "sec_heading_font", "label": "Heading font",
+      "options": [
+        { "value": "default", "label": "As designed" },
+        { "value": "heading", "label": "Theme heading font" },
+        { "value": "body", "label": "Theme body font" },
+        { "value": "newsreader", "label": "Newsreader" },
+        { "value": "red_hat_text", "label": "Red Hat Text" },
+        { "value": "instrument_serif", "label": "Instrument Serif" },
+        { "value": "inter_tight", "label": "Inter Tight" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select", "id": "sec_text_font", "label": "Text font",
+      "options": [
+        { "value": "default", "label": "As designed" },
+        { "value": "heading", "label": "Theme heading font" },
+        { "value": "body", "label": "Theme body font" },
+        { "value": "newsreader", "label": "Newsreader" },
+        { "value": "red_hat_text", "label": "Red Hat Text" },
+        { "value": "instrument_serif", "label": "Instrument Serif" },
+        { "value": "inter_tight", "label": "Inter Tight" }
+      ],
+      "default": "default"
+    }
+  ],
+  "presets": [{ "name": "Hang it right" }]
+}
+{% endschema %}

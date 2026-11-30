@@ -177,9 +177,11 @@ The product template has three sections.
 - **Sticky Add to bag bar**: once a shopper scrolls past the buttons, a bar with the painting, its price and Add to bag slides up at the bottom. Choose phones and computers, phones only, or off under **Sticky Add to bag bar** in the section.
 - **Sizes on phones**: phones have their own **Wall height**, **Painting size on the wall** and **Space under the wall** (between the wall and the painting's name, 20px) in the section, and the **Painting name** and **Painting price** blocks have their own **Size on phones**, so you can set the product page for phones without changing it on computers.
 
-### 2–3. The other sections
+### 2–4. The other sections
 
-**You may also like** and, at the end, **Questions and answers** on white. Reviews and the videos (Reels) are under **Add section**.
+**Hang it right**, under the product: the two main rules from the Hanging guide side by side, **Size** (about two thirds of the sofa) and **Height** (15–25 cm above it), each drawn as the mistake beside the right way, and a link to the full guide. Choose drawn paintings or **This product's painting** (it keeps its own shape) under **Painting in the drawings**, and change every word. The link goes to your page with the handle `hanging-guide`, or the page you pick.
+
+Then **You may also like** and, at the end, **Questions and answers** on white. Reviews and the videos (Reels) are under **Add section**.
 
 ## 11. Cart
 
@@ -203,7 +205,8 @@ The **Claret footer**, on the wall color under a black line:
 - **Recently viewed**: the paintings a shopper looked at last hang in the frames they chose, in the store name's place beside the email signup. Until they have looked at one, the store name shows there, unless you pick a collection to show before then.
 - The store's name in the light serif (wrap a word in *asterisks* to set it in italics), or a logo image.
 - **Email signup**: **Join the list**. Signups are saved in **Customers** with the `newsletter` tag.
-- **Menus** in columns, and a fine line with the copyright, policy links, payment icons and the language selector. The selector shows once your store has a second language in **Settings → Languages**. Social links can be switched on under **Bottom line** too.
+- **Menus** in columns. Add as many **Menu**, **Text** and **Divider** blocks as you like and drag them into any order. **Arrange blocks** puts them **Side by side** (in columns) or **Stacked** (one under another), and **Gap between blocks** sets the space between them. A Divider is a thin line across the footer, with its own thickness, strength and padding.
+- A fine line with the copyright, policy links, payment icons and the language selector. The selector shows once your store has a second language in **Settings → Languages**. Social links can be switched on under **Bottom line** too.
 
 ## 14. Motion
 
@@ -219,7 +222,7 @@ The **Claret footer**, on the wall color under a black line:
 
 ## 16. WhatsApp, Arabic and EGP
 
-- **Theme settings → WhatsApp**: turn on the floating button and enter your number with the country code, digits only (for example `201001234567`).
+- **Theme settings → WhatsApp**: your number is set to `201114778709`. Every WhatsApp link in the theme uses it (Customer support, the questions on the product page, Bulk orders). Turn on the floating button there if you want it on every page.
 - Add Arabic in **Settings → Languages**. The theme switches to right-to-left automatically, and the book turns its pages the other way. Translate products with **Translate & Adapt**.
 - The currency format comes from **Settings → General → Store currency**. **Theme settings → Language and currency** can hide `.00`.
 

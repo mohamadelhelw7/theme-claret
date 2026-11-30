@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0
+- **New section: Hang it right**, on the product page under the product. The size rule (about two thirds of the sofa) and the height rule (15–25 cm above it) side by side, each as the mistake beside the right way, with a link to the full Hanging guide. Drawn paintings, or this product's painting in its own shape. The drawing styles now live in one shared snippet, so the Hanging guide page looks the same as before.
+- **Offer popup:** the three paintings share one height, so painting 2 no longer stands taller than 1 and Free. The Shop artworks button and the Free label use the same type as the product page buttons.
+- **Footer:** add as many Menu, Text and the new Divider blocks as you like (the editor could not add footer blocks before). New **Arrange blocks** (Side by side or Stacked) and **Gap between blocks**.
+- **Blocks you can add again:** announcements, countdown messages, slides, reviews and story rows can now be added from the editor too.
+- **WhatsApp:** your number (201114778709) is set in Theme settings, so every WhatsApp link uses it.
+- **Home page on phones:** the Shop by colour wall is shorter, and the painting smaller by the same amount.
+
 ## 1.7.9
 - **Collection description: See more.** Long descriptions (like an artist biography) show the first 4 lines with a soft fade and a See more button; See less folds it back. Short descriptions show in full with no button. Collection products section → Description lines before See more (2 to 15).
 - **Removed: the back to top button** (the round arrow with the scroll ring), with its setting, code and styles.

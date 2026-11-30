@@ -514,8 +514,12 @@
     .cspec__heading {
       font-size: calc(var(--d) * 2.8 * var(--head-scale, 1));
     }
+    /* Phones: a shorter wall, and the painting smaller by the same amount so it keeps its space around it */
     .cspec__wall {
-      height: calc(var(--d) * 24 * var(--wall-scale, 1));
+      height: calc(var(--d) * 20 * var(--wall-scale, 1));
+    }
+    .cspec__wall .frame--in {
+      --fx: calc(var(--fn, 58) * 1cqi * var(--frame-scale, 1) * 0.8);
     }
     /* Phones: the painting, then the colour strip and the colour buttons right under it, then the words */
     .cspec__in {
