@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.8.1
+- **Custom size**, the last option in the product page size dropdown. Picking it closes the list and opens Length × Width boxes (cm) with a small drawing of the shape. After both sizes are typed, the price shows a loading shimmer (in the box and at the top of the page), then the price, and **Choose this size**. Once chosen, the dropdown shows the size with a Custom tag and its price, and Add to bag, Buy it now and the sticky bar add it. The price follows the painting's own prices for the sizes either side (by area, in the chosen frame), and the cart line is the hidden Custom size product at that price with Painting, Size and Frame written on it. English and Arabic wording built in. Frame and size block → **Custom size**.
+
 ## 1.8.0
 - **New section: Hang it right**, on the product page under the product. The size rule (about two thirds of the sofa) and the height rule (15–25 cm above it) side by side, each as the mistake beside the right way, with a link to the full Hanging guide. Drawn paintings, or this product's painting in its own shape. The drawing styles now live in one shared snippet, so the Hanging guide page looks the same as before.
 - **Offer popup:** the three paintings share one height, so painting 2 no longer stands taller than 1 and Free. The Shop artworks button and the Free label use the same type as the product page buttons.

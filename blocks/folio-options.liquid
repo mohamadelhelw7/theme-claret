@@ -46,6 +46,73 @@
   if block.settings.app_frames and has_frame_option == false
     assign app_tiles = true
   endif
+
+  # Custom size: the hidden product whose variants are the prices a custom size can cost
+  assign custom_product = block.settings.custom_product
+  if custom_product == blank
+    assign custom_product = all_products['custom-size']
+  endif
+  assign show_custom = false
+  if block.settings.show_custom and size_option and custom_product != blank and custom_product.id != product.id
+    if custom_product.variants.size > 0
+      assign show_custom = true
+    endif
+  endif
+  if show_custom
+    if request.locale.iso_code == 'ar'
+      assign cs_label = 'مقاس مخصص'
+      assign cs_note = 'أدخل مقاسك'
+      assign cs_length = 'الطول'
+      assign cs_width = 'العرض'
+      assign cs_cm = 'سم'
+      assign cs_hint = 'أي مقاس من [min] إلى [max] سم لكل ضلع.'
+      assign cs_error = 'يجب أن يكون كل ضلع بين [min] و[max] سم.'
+      assign cs_price = 'سعرك'
+      assign cs_choose = 'اختر هذا المقاس'
+      assign cs_yours = 'مقاسك'
+      assign cs_edit = 'تعديل المقاس'
+      assign cs_first = 'اختر مقاسك أولاً'
+      assign cs_enter = 'أدخل مقاسك لمعرفة السعر'
+      assign cs_tag = 'مخصص'
+      assign cs_contact = 'هذا المقاس يحتاج تسعيرًا خاصًا. راسلنا وسنرسل لك السعر.'
+      assign cs_loading = 'جارٍ حساب السعر'
+    else
+      assign cs_label = 'Custom size'
+      assign cs_note = 'Enter your own'
+      assign cs_length = 'Length'
+      assign cs_width = 'Width'
+      assign cs_cm = 'cm'
+      assign cs_hint = 'Any size from [min] to [max] cm on each side.'
+      assign cs_error = 'Each side must be between [min] and [max] cm.'
+      assign cs_price = 'Your price'
+      assign cs_choose = 'Choose this size'
+      assign cs_yours = 'Your size'
+      assign cs_edit = 'Edit size'
+      assign cs_first = 'Choose your size first'
+      assign cs_enter = 'Enter your size to see the price'
+      assign cs_tag = 'Custom'
+      assign cs_contact = 'This size needs its own price. Message us and we will send it.'
+      assign cs_loading = 'Working out the price'
+    endif
+    if block.settings.custom_label != blank
+      assign cs_label = block.settings.custom_label
+    endif
+    if block.settings.custom_hint != blank
+      assign cs_hint = block.settings.custom_hint
+    endif
+    assign cs_min = block.settings.custom_min
+    assign cs_max = block.settings.custom_max
+    if cs_max < cs_min
+      assign cs_max = cs_min
+    endif
+    assign cs_hint = cs_hint | replace: '[min]', cs_min | replace: '[max]', cs_max
+    assign cs_error = cs_error | replace: '[min]', cs_min | replace: '[max]', cs_max
+    assign cs_contact_url = routes.root_url | append: 'pages/contact' | replace: '//', '/'
+    if settings.whatsapp_number != blank
+      assign cs_wa = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-'
+      assign cs_contact_url = 'https://wa.me/' | append: cs_wa
+    endif
+  endif
 -%}
 
 <div data-align="{{ block.settings.block_align }}" class="fopt" style="--bmt: {{ block.settings.block_pt }}px; --bmb: {{ block.settings.block_pb }}px;{% if block.settings.block_font != 'default' %} --font-heading: var(--ff-{{ block.settings.block_font }}); --font-body: var(--ff-{{ block.settings.block_font }});{% endif %} --swatch: {{ block.settings.swatch_size }}px; --opt-text: {{ block.settings.text_size | divided_by: 100.0 }};" {{ block.shopify_attributes }}>
@@ -153,8 +220,64 @@
                     <span class="fsize__price">{{ value_price }}</span>
                   </li>
                 {%- endfor -%}
+                {%- if show_custom -%}
+                  <li role="option" class="fsize__option fsize__option--custom" data-custom aria-selected="false" tabindex="-1">
+                    <span class="fsize__shape fsize__shape--dash" aria-hidden="true"><i style="width:80%;height:100%"></i></span>
+                    <span>{{ cs_label | escape }}</span>
+                    <span class="fsize__price">{{ cs_note }}<span class="fsize__plus" aria-hidden="true">+</span></span>
+                  </li>
+                {%- endif -%}
               </ul>
             </size-select>
+            {%- if show_custom -%}
+              <custom-size
+                class="fcs"
+                data-size-index="{{ size_option.position | minus: 1 }}"
+                data-min="{{ cs_min }}"
+                data-max="{{ cs_max }}"
+                data-adjust="{{ block.settings.custom_adjust }}"
+                data-painting="{{ product.title | escape }}"
+                data-contact="{{ cs_contact_url }}"
+              >
+                <script type="application/json" data-cs-variants>
+                  [{%- assign cs_sep = '' -%}{%- for v in custom_product.variants -%}{%- if v.available -%}{{ cs_sep }}{"id":{{ v.id }},"price":{{ v.price }}}{%- assign cs_sep = ',' -%}{%- endif -%}{%- endfor -%}]
+                </script>
+                <script type="application/json" data-cs-strings>
+                  {"label":{{ cs_label | json }},"tag":{{ cs_tag | json }},"cm":{{ cs_cm | json }},"hint":{{ cs_hint | json }},"error":{{ cs_error | json }},"yours":{{ cs_yours | json }},"first":{{ cs_first | json }},"enter":{{ cs_enter | json }},"contact":{{ cs_contact | json }},"loading":{{ cs_loading | json }},"add":{{ 'products.product.add_to_cart' | t | json }}}
+                </script>
+                <div class="fcs__wrap" data-cs-wrap>
+                  <div class="fcs__in">
+                    <div class="fcs__panel" data-cs-panel>
+                      <div class="fcs__row">
+                        <label class="fcs__field">
+                          <span class="fcs__lab">{{ cs_length }}</span>
+                          <span class="fcs__box"><input type="number" inputmode="numeric" min="{{ cs_min }}" max="{{ cs_max }}" step="1" autocomplete="off" data-cs-len><em>{{ cs_cm }}</em></span>
+                        </label>
+                        <span class="fcs__x" aria-hidden="true">×</span>
+                        <label class="fcs__field">
+                          <span class="fcs__lab">{{ cs_width }}</span>
+                          <span class="fcs__box"><input type="number" inputmode="numeric" min="{{ cs_min }}" max="{{ cs_max }}" step="1" autocomplete="off" data-cs-wid><em>{{ cs_cm }}</em></span>
+                        </label>
+                        <span class="fcs__mini" aria-hidden="true"><i data-cs-mini></i></span>
+                      </div>
+                      <p class="fcs__hint" data-cs-hint>{{ cs_hint }}</p>
+                      <div class="fcs__quote">
+                        <div class="fcs__q">
+                          <span>{{ cs_price }}</span>
+                          <strong data-cs-price aria-live="polite">—</strong>
+                        </div>
+                        <button type="button" class="fcs__choose" data-cs-choose disabled>{{ cs_choose }}</button>
+                      </div>
+                    </div>
+                    <div class="fcs__chosen" data-cs-chosen hidden>
+                      <span class="fsize__shape fsize__shape--dash" data-cs-cshape aria-hidden="true"></span>
+                      <span data-cs-ctext></span>
+                      <button type="button" class="fcs__edit" data-cs-edit>{{ cs_edit }}</button>
+                    </div>
+                  </div>
+                </div>
+              </custom-size>
+            {%- endif -%}
           </div>
         {%- else -%}
           <fieldset class="fopt__group" data-option data-option-name="{{ option_down | escape }}">
@@ -268,7 +391,19 @@
         if (open) (this.list.querySelector('[aria-selected="true"]') || this.options[0])?.focus();
       }
 
+      get custom() {
+        return this.closest('[data-option]')?.querySelector('custom-size') || null;
+      }
+
       choose(option) {
+        const custom = this.custom;
+        if (option.hasAttribute('data-custom')) {
+          this.toggle(false);
+          this.button.focus();
+          if (custom) custom.open();
+          return;
+        }
+        if (custom) custom.close();
         this.select.value = option.dataset.value;
         this.paint();
         this.toggle(false);
@@ -277,12 +412,31 @@
       }
 
       paint() {
+        const custom = this.custom;
+        const nameEl = this.querySelector('[data-size-name]');
+        const shapeEl = this.querySelector('[data-size-shape]');
+        if (custom && custom.active) {
+          const s = custom.summary();
+          this.options.forEach((o) => o.setAttribute('aria-selected', String(o.hasAttribute('data-custom'))));
+          nameEl.textContent = s.name;
+          if (s.tag) {
+            const tag = document.createElement('span');
+            tag.className = 'fsize__tag';
+            tag.textContent = s.tag;
+            nameEl.append(' ', tag);
+          }
+          this.querySelector('[data-size-price]').textContent = s.price;
+          shapeEl.classList.add('fsize__shape--dash');
+          shapeEl.innerHTML = s.shape;
+          return;
+        }
+        shapeEl.classList.remove('fsize__shape--dash');
         const current = this.options.find((o) => o.dataset.value === this.select.value) || this.options[0];
         if (!current) return;
         this.options.forEach((o) => o.setAttribute('aria-selected', String(o === current)));
-        this.querySelector('[data-size-name]').textContent = current.dataset.value;
+        nameEl.textContent = current.dataset.value;
         this.querySelector('[data-size-price]').textContent = current.dataset.price || '';
-        this.shape(this.querySelector('[data-size-shape]'), current.dataset.value);
+        this.shape(shapeEl, current.dataset.value);
       }
 
       onKey(event) {
@@ -308,6 +462,316 @@
       }
     }
     customElements.define('size-select', SizeSelect);
+
+    // Custom size: the shopper types length and width, the price follows the painting's own prices for the
+    // sizes either side, and Add to bag adds the hidden Custom size product's variant at that price,
+    // with the painting, size and frame written on the cart line.
+    const outline = (w, h) => {
+      const m = Math.max(w, h, 1);
+      return `<i style="width:${((w / m) * 100).toFixed(1)}%;height:${((h / m) * 100).toFixed(1)}%"></i>`;
+    };
+    const money = (cents) => {
+      const theme = window.theme || {};
+      return theme.formatMoney ? theme.formatMoney(cents) : (cents / 100).toFixed(2);
+    };
+
+    class CustomSize extends HTMLElement {
+      connectedCallback() {
+        if (this.ready) return;
+        this.ready = true;
+        this.t = JSON.parse(this.querySelector('[data-cs-strings]').textContent);
+        this.tags = JSON.parse(this.querySelector('[data-cs-variants]').textContent).sort((a, b) => a.price - b.price);
+        this.min = Number(this.dataset.min) || 1;
+        this.max = Number(this.dataset.max) || 1000;
+        this.adjust = Number(this.dataset.adjust) || 100;
+        this.sizeIndex = Number(this.dataset.sizeIndex) || 0;
+        this.info = this.closest('product-info');
+        this.len = this.querySelector('[data-cs-len]');
+        this.wid = this.querySelector('[data-cs-wid]');
+        this.hint = this.querySelector('[data-cs-hint]');
+        this.out = this.querySelector('[data-cs-price]');
+        this.chooseButton = this.querySelector('[data-cs-choose]');
+        this.panel = this.querySelector('[data-cs-panel]');
+        this.chosenEl = this.querySelector('[data-cs-chosen]');
+        this.active = false;
+        this.loading = false;
+        this.dims = null;
+        this.quote = null;
+        this.chosen = null;
+        this.over = false;
+        this.bad = false;
+
+        // The boxes are inside the variant picker: keep their events away from it
+        this.addEventListener('change', (event) => event.stopPropagation());
+        this.addEventListener('input', (event) => {
+          event.stopPropagation();
+          this.onInput();
+        });
+        this.chooseButton.addEventListener('click', () => this.choose());
+        this.querySelector('[data-cs-edit]').addEventListener('click', () => {
+          this.chosen = null;
+          this.sync();
+          this.len.focus();
+        });
+        // A frame change re-renders the price and buttons: put the custom price back
+        this.onVariant = () => {
+          if (this.active) this.requote(0);
+        };
+        this.info?.addEventListener('variant:change', this.onVariant);
+        // Add to bag, the sticky bar and Buy it now all go through here first
+        this.onSubmit = (event) => this.beforeAdd(event, event.target);
+        this.onClick = (event) => {
+          const button = event.target.closest && event.target.closest('[data-buy-now]');
+          if (button) this.beforeAdd(event, button.closest('form'));
+        };
+        document.addEventListener('submit', this.onSubmit, true);
+        document.addEventListener('click', this.onClick, true);
+      }
+
+      disconnectedCallback() {
+        this.ready = false;
+        clearTimeout(this.timer);
+        this.info?.removeEventListener('variant:change', this.onVariant);
+        document.removeEventListener('submit', this.onSubmit, true);
+        document.removeEventListener('click', this.onClick, true);
+      }
+
+      get picker() {
+        return this.closest('[data-option]')?.querySelector('size-select') || null;
+      }
+
+      get form() {
+        return this.info ? document.getElementById(`ProductForm-${this.info.dataset.section}`) : null;
+      }
+
+      open() {
+        this.active = true;
+        this.classList.add('is-open');
+        if (this.dims && !this.quote && !this.over) this.requote(0);
+        this.sync();
+        if (!this.chosen) setTimeout(() => (this.len.value ? this.wid : this.len).focus({ preventScroll: true }), 320);
+      }
+
+      close() {
+        if (!this.active) return;
+        clearTimeout(this.timer);
+        this.loading = false;
+        this.active = false;
+        this.classList.remove('is-open');
+        this.picker?.paint();
+      }
+
+      // The other options as picked now (the frame), the same way the variant picker reads them
+      selected() {
+        const root = this.closest('variant-picker');
+        if (!root) return [];
+        return Array.from(root.querySelectorAll(':scope [data-option]')).map((option) => {
+          const select = option.querySelector('select');
+          return select ? select.value : option.querySelector('input:checked')?.value;
+        });
+      }
+
+      // Price in cents: between the painting's own sizes by area, in this frame; past the biggest, by area
+      priceFor(length, width) {
+        const variants = JSON.parse(this.info?.querySelector('[data-product-variants]')?.textContent || '[]');
+        const picked = this.selected();
+        const byArea = new Map();
+        variants.forEach((v) => {
+          if (!v.options.every((value, i) => i === this.sizeIndex || picked[i] === undefined || value === picked[i])) return;
+          const d = dims(v.options[this.sizeIndex]);
+          if (!d) return;
+          const area = d[0] * d[1];
+          if (!byArea.has(area)) byArea.set(area, []);
+          byArea.get(area).push(v.price);
+        });
+        const points = Array.from(byArea, ([area, prices]) => [area, prices.reduce((n, p) => n + p, 0) / prices.length]).sort((a, b) => a[0] - b[0]);
+        if (!points.length) return null;
+        const area = length * width;
+        const first = points[0];
+        const last = points[points.length - 1];
+        let cents;
+        if (area <= first[0]) cents = first[1];
+        else if (area >= last[0]) cents = (last[1] * area) / last[0];
+        else {
+          const i = points.findIndex((p) => p[0] >= area);
+          const [a0, p0] = points[i - 1];
+          const [a1, p1] = points[i];
+          cents = p0 + ((p1 - p0) * (area - a0)) / (a1 - a0);
+        }
+        return Math.round((cents * this.adjust) / 100);
+      }
+
+      onInput() {
+        clearTimeout(this.timer);
+        const read = (input) => {
+          const n = parseFloat(String(input.value).replace(',', '.'));
+          return Number.isFinite(n) ? Math.round(n) : null;
+        };
+        const length = read(this.len);
+        const width = read(this.wid);
+        const outside = (n) => n !== null && (n < this.min || n > this.max);
+        this.len.setAttribute('aria-invalid', String(outside(length)));
+        this.wid.setAttribute('aria-invalid', String(outside(width)));
+        this.bad = outside(length) || outside(width);
+        this.dims = !this.bad && length !== null && width !== null ? [length, width] : null;
+        this.quote = null;
+        this.chosen = null;
+        this.over = false;
+        this.loading = false;
+        const mini = this.querySelector('[data-cs-mini]');
+        const l = length ? Math.min(length, this.max) : 0;
+        const w = width ? Math.min(width, this.max) : 0;
+        const m = Math.max(l, w, 1);
+        mini.style.width = w ? `${(w / m) * 26}px` : '0';
+        mini.style.height = l ? `${(l / m) * 26}px` : '0';
+        if (this.dims) this.requote(450);
+        else this.sync();
+      }
+
+      // Show the shimmer, then the price
+      requote(wait) {
+        clearTimeout(this.timer);
+        if (!this.dims) {
+          this.sync();
+          return;
+        }
+        const run = () => {
+          this.loading = true;
+          this.sync();
+          this.timer = setTimeout(() => {
+            this.loading = false;
+            const cents = this.priceFor(this.dims[0], this.dims[1]);
+            const tag = cents === null ? null : this.tags.find((t) => t.price >= cents);
+            this.over = !tag;
+            this.quote = tag ? { id: tag.id, cents: tag.price, length: this.dims[0], width: this.dims[1] } : null;
+            if (this.chosen) this.chosen = this.quote;
+            this.sync();
+          }, 700);
+        };
+        if (wait) this.timer = setTimeout(run, wait);
+        else run();
+      }
+
+      choose() {
+        if (!this.quote || this.loading) return;
+        this.chosen = this.quote;
+        this.sync();
+        this.picker?.button?.focus();
+      }
+
+      sizeText(q) {
+        return `${q.length} × ${q.width} ${this.t.cm}`;
+      }
+
+      summary() {
+        const q = this.chosen;
+        return {
+          name: q ? `${q.length}x${q.width}` : this.t.label,
+          tag: q ? this.t.tag : '',
+          price: q ? money(q.cents) : '',
+          shape: q ? outline(q.width, q.length) : '<i style="width:80%;height:100%"></i>'
+        };
+      }
+
+      sync() {
+        // The panel
+        if (this.loading) this.out.innerHTML = `<span class="fcs__sk" role="status" aria-label="${this.t.loading}"></span>`;
+        else this.out.textContent = this.quote ? money(this.quote.cents) : '—';
+        this.chooseButton.disabled = !this.quote || this.loading;
+        this.hint.classList.toggle('is-error', this.bad || this.over);
+        if (this.bad) this.hint.textContent = this.t.error;
+        else if (this.over) {
+          this.hint.textContent = '';
+          const link = document.createElement('a');
+          link.href = this.contactUrl();
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = this.t.contact;
+          this.hint.append(link);
+        } else this.hint.textContent = this.t.hint;
+        this.panel.hidden = !!this.chosen;
+        this.chosenEl.hidden = !this.chosen;
+        if (this.chosen) {
+          this.querySelector('[data-cs-ctext]').textContent = `${this.t.yours}: ${this.sizeText(this.chosen)}`;
+          this.querySelector('[data-cs-cshape]').innerHTML = outline(this.chosen.width, this.chosen.length);
+        }
+        this.picker?.paint();
+        if (this.active) this.paintPage();
+      }
+
+      contactUrl() {
+        const base = this.dataset.contact || '/pages/contact';
+        if (!base.includes('wa.me') || !this.dims) return base;
+        const text = `${this.dataset.painting} – ${this.dims[0]} × ${this.dims[1]} cm`;
+        return `${base}?text=${encodeURIComponent(text)}`;
+      }
+
+      // The price at the top, the sticky bar and the buy buttons follow the custom size
+      paintPage() {
+        if (!this.info) return;
+        const q = this.chosen || this.quote;
+        let html;
+        if (this.loading) html = `<span class="fcs__sk fcs__sk--big" role="status" aria-label="${this.t.loading}"></span>`;
+        else if (q) html = `<div class="price"><span class="price__current">${money(q.cents)}</span></div>`;
+        else html = `<div class="price"><span class="fcs__ask">${this.t.enter}</span></div>`;
+        this.info.querySelectorAll('[data-update^="price"], [data-update="sticky-price"]').forEach((el) => {
+          el.innerHTML = html;
+        });
+        const addOns = Array.from(this.info.querySelectorAll('input[data-upsell-addon]:checked')).reduce((n, input) => n + (Number(input.dataset.price) || 0), 0);
+        this.info.querySelectorAll('[data-add-button]').forEach((button) => {
+          const label = button.querySelector('[data-add-label]');
+          button.disabled = !this.chosen;
+          if (label) label.textContent = this.chosen ? this.t.add : this.t.first;
+          const total = button.querySelector('[data-buy-total]');
+          if (this.chosen && button.hasAttribute('data-price')) button.dataset.price = this.chosen.cents;
+          if (total) {
+            total.hidden = !this.chosen;
+            if (this.chosen) total.textContent = ` · ${money(this.chosen.cents + addOns)}`;
+          }
+        });
+        this.info.querySelectorAll('[data-buy-now]').forEach((button) => {
+          button.disabled = !this.chosen;
+        });
+      }
+
+      // Swap the painting for the Custom size variant and write the size on the line
+      beforeAdd(event, form) {
+        const own = this.form;
+        if (!own || form !== own) return;
+        own.querySelectorAll('[data-cs-prop]').forEach((input) => input.remove());
+        if (!this.active) return;
+        if (!this.chosen) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          this.panel.hidden = false;
+          this.chosenEl.hidden = true;
+          (this.len.value ? this.wid : this.len).focus();
+          this.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          return;
+        }
+        const idInput = own.querySelector('input[name="id"]');
+        if (idInput) idInput.value = this.chosen.id;
+        const lines = { Painting: this.dataset.painting, Size: `${this.chosen.length} × ${this.chosen.width} cm (length × width)` };
+        const root = this.closest('variant-picker');
+        const picked = this.selected();
+        if (root) {
+          Array.from(root.querySelectorAll(':scope [data-option]')).forEach((option, i) => {
+            if (i === this.sizeIndex || !picked[i]) return;
+            const name = option.dataset.optionName || '';
+            lines[name.charAt(0).toUpperCase() + name.slice(1)] = picked[i];
+          });
+        }
+        Object.entries(lines).forEach(([key, value]) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = `properties[${key}]`;
+          input.value = value;
+          input.setAttribute('data-cs-prop', '');
+          own.append(input);
+        });
+      }
+    }
+    customElements.define('custom-size', CustomSize);
   }
 
   // Frame tiles for frames that come from a product options app
@@ -575,6 +1039,269 @@
     color: var(--color-muted);
   }
 
+  /* Custom size: the last option, the length × width boxes and the shimmer on the price */
+  .fsize__option--custom {
+    border-top: 1px solid var(--color-text);
+  }
+  .fsize__option--custom .fsize__price {
+    font-size: 0.92em;
+  }
+  .fsize__plus {
+    margin-inline-start: 6px;
+    font-size: 1.2em;
+    line-height: 1;
+    color: var(--color-text);
+  }
+  .fsize__shape--dash i {
+    border-style: dashed;
+  }
+  .fsize__tag {
+    display: inline-block;
+    margin-inline-start: 0.3em;
+    padding: 1px 6px;
+    border: 1px solid currentColor;
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    vertical-align: 0.1em;
+  }
+  .fcs__wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+  .fcs.is-open .fcs__wrap {
+    grid-template-rows: 1fr;
+  }
+  .fcs__in {
+    overflow: hidden;
+  }
+  .fcs:not(.is-open) .fcs__in {
+    visibility: hidden;
+  }
+  .fcs__panel {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 14px;
+    border: 1px solid #dadad8;
+    border-radius: var(--input-radius);
+    background: color-mix(in srgb, var(--color-text) 2%, var(--color-bg));
+  }
+  .fcs__panel[hidden],
+  .fcs__chosen[hidden] {
+    display: none;
+  }
+  .fcs__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 46px;
+    align-items: end;
+    gap: 10px;
+  }
+  .fcs__field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .fcs__lab {
+    font-size: calc(var(--d) * 0.66 * var(--opt-text, 1));
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .fcs__box {
+    position: relative;
+    display: block;
+  }
+  .fcs__box input {
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 12px 40px;
+    border: 1px solid #dadad8;
+    border-radius: var(--input-radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .fcs__box input::-webkit-inner-spin-button,
+  .fcs__box input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+  .fcs__box input:focus {
+    outline: none;
+    border-color: var(--color-text);
+    box-shadow: inset 0 0 0 1px var(--color-text);
+  }
+  .fcs__box input[aria-invalid='true'] {
+    border-color: #b3261e;
+    box-shadow: inset 0 0 0 1px #b3261e;
+  }
+  .fcs__box em {
+    position: absolute;
+    inset-inline-end: 12px;
+    top: 50%;
+    translate: 0 -50%;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--color-muted);
+    pointer-events: none;
+  }
+  .fcs__x {
+    padding-bottom: 13px;
+    color: var(--color-muted);
+  }
+  .fcs__mini {
+    display: grid;
+    place-items: center;
+    height: 46px;
+    border: 1px dashed #dadad8;
+    background: var(--color-bg);
+  }
+  .fcs__mini i {
+    display: block;
+    border: 1px solid var(--color-text);
+    background: color-mix(in srgb, var(--color-text) 6%, var(--color-bg));
+    transition: width 0.25s ease, height 0.25s ease;
+  }
+  .fcs__hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .fcs__hint.is-error {
+    color: #b3261e;
+  }
+  .fcs__hint a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .fcs__quote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 8%, var(--color-bg));
+  }
+  .fcs__q {
+    display: grid;
+    gap: 2px;
+  }
+  .fcs__q span {
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+  .fcs__q strong {
+    min-height: 26px;
+    font-size: 19px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .fcs__choose {
+    margin-inline-start: auto;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--color-button, var(--color-text));
+    border-radius: var(--button-radius);
+    background: var(--color-button, var(--color-text));
+    color: var(--color-button-text, var(--color-bg));
+    font-family: var(--font-button, inherit);
+    font-size: 11px;
+    font-weight: var(--button-weight, 600);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .fcs__choose:disabled {
+    border-color: #dadad8;
+    background: color-mix(in srgb, var(--color-text) 5%, var(--color-bg));
+    color: var(--color-muted);
+    cursor: default;
+  }
+  .fcs__choose:focus-visible,
+  .fcs__edit:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+  .fcs__chosen {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-text);
+    border-radius: var(--input-radius);
+    font-size: calc(var(--d) * 0.78 * var(--opt-text, 1));
+  }
+  .fcs__edit {
+    margin-inline-start: auto;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+  .fcs__sk {
+    display: inline-block;
+    width: 110px;
+    height: 1em;
+    vertical-align: middle;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #e2e1de 0%, #f4f3f1 40%, #e2e1de 80%);
+    background-size: 200% 100%;
+    animation: fcs-shimmer 1.1s linear infinite;
+  }
+  .fcs__sk--big {
+    width: 140px;
+    height: 1.4em;
+  }
+  .fcs__ask {
+    font-size: 0.6em;
+    color: var(--color-muted);
+  }
+  @keyframes fcs-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fcs__wrap,
+    .fcs__mini i {
+      transition: none;
+    }
+    .fcs__sk {
+      animation: none;
+    }
+  }
+  @media (max-width: 420px) {
+    .fcs__row {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+    .fcs__mini {
+      display: none;
+    }
+    .fcs__choose {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
   /* The size guide popup */
   .fguide {
     width: min(620px, calc(100vw - 32px));
@@ -671,6 +1398,14 @@
     { "type": "checkbox", "id": "app_frames", "label": "Show frame tiles when frames come from an app", "info": "For a product options app such as Easify. Picking a tile changes the frame on the wall and picks the same frame in the app.", "default": true },
     { "type": "text", "id": "frame_label", "label": "Label", "default": "Frame" },
     { "type": "text", "id": "app_woods", "label": "Frames to show", "info": "Separate with commas, in order: oak, umber, espresso, black, none", "default": "oak,umber,espresso,black,none" },
+    { "type": "header", "content": "Custom size" },
+    { "type": "checkbox", "id": "show_custom", "label": "Add Custom size at the end of the size list", "info": "Shows only when the Custom size product exists. The shopper types length and width and sees the price.", "default": true },
+    { "type": "product", "id": "custom_product", "label": "Custom size product", "info": "A hidden product with one variant per price. Empty: your product with the handle custom-size." },
+    { "type": "range", "id": "custom_min", "label": "Smallest side", "min": 5, "max": 100, "step": 5, "unit": "cm", "default": 20 },
+    { "type": "range", "id": "custom_max", "label": "Biggest side", "min": 50, "max": 300, "step": 10, "unit": "cm", "default": 150 },
+    { "type": "range", "id": "custom_adjust", "label": "Custom price", "info": "100% follows this painting's own prices for the sizes either side, in the chosen frame. Raise it to charge more for made-to-measure.", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100 },
+    { "type": "text", "id": "custom_label", "label": "Option name", "info": "Empty: Custom size (مقاس مخصص on Arabic pages)" },
+    { "type": "text", "id": "custom_hint", "label": "Hint under the boxes", "info": "Empty: Any size from [min] to [max] cm on each side. Use [min] and [max] for your limits." },
     { "type": "header", "content": "Size guide" },
     { "type": "checkbox", "id": "show_guide", "label": "Show a Size guide link beside the sizes", "default": true },
     { "type": "text", "id": "guide_label", "label": "Link label", "default": "Size guide" },
