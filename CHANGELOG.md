@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.2
+- **Frames on big sizes no longer thin to a line** on the product page wall. The frame is drawn at true scale (1 cm of wood), which on a 100×140 painting came out about 2px. Big sizes now keep a frame at least 2.5% of the painting's longer side (about the same look as 30×40); small sizes are unchanged. Product section → **Thinnest frame on the wall** (0 to 6%, 0 for true scale).
+- **Custom size:** the painting on the wall hangs at the size being typed or chosen, instead of the last standard size.
+- Includes your editor changes from the store export of 11 Dec (theme colours, app embeds, footer, home page, product pages, Size guide page, and the new product.hanger template).
+
 ## 1.8.1
 - **Custom size**, the last option in the product page size dropdown. Picking it closes the list and opens Length × Width boxes (cm) with a small drawing of the shape. After both sizes are typed, the price shows a loading shimmer (in the box and at the top of the page), then the price, and **Choose this size**. Once chosen, the dropdown shows the size with a Custom tag and its price, and Add to bag, Buy it now and the sticky bar add it. The price follows the painting's own prices for the sizes either side (by area, in the chosen frame), and the cart line is the hidden Custom size product at that price with Painting, Size and Frame written on it. English and Arabic wording built in. Frame and size block → **Custom size**.
 

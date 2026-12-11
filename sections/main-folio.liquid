@@ -31,6 +31,7 @@
         data-default-wood="{{ section.settings.default_frame }}"
         data-art-size="{{ section.settings.painting_size }}"
         data-art-size-mobile="{{ section.settings.painting_size_mobile }}"
+        data-frame-min="{{ section.settings.frame_min }}"
       >
         <figure class="frame frame--{{ section.settings.default_frame }} fpro__frame{% if section.settings.gallery_light %} is-lit{% endif %}">
           {%- if art -%}
@@ -148,6 +149,9 @@
         this.fill = Math.min(0.95, 0.8 * ((Number(this.dataset.artSize) || 100) / 100));
         // Phones have their own painting size: the wall is narrow, so the painting fills more of it
         this.fillMobile = Math.min(0.98, 0.8 * ((Number(this.dataset.artSizeMobile) || 114) / 100));
+        // Big sizes keep a frame at least this share of the painting's longer side, so the wood never thins to a line
+        const frameMin = this.dataset.frameMin === undefined || this.dataset.frameMin === '' ? 2.5 : Number(this.dataset.frameMin);
+        this.frameMin = (Number.isFinite(frameMin) ? frameMin : 2.5) / 100;
         this.phone = window.matchMedia('(max-width: 749px)');
         this.wood = this.dataset.defaultWood || 'oak';
         this.size = null;
@@ -159,6 +163,11 @@
           this.render();
         };
         this.info?.addEventListener('variant:change', this.onVariant);
+        this.onCustom = () => {
+          this.readOptions();
+          this.render();
+        };
+        this.info?.addEventListener('size:custom', this.onCustom);
         // Frame tiles that do not change the variant (frames from an app)
         this.info?.addEventListener('frame:pick', (event) => {
           this.setWood(event.detail.wood);
@@ -185,6 +194,7 @@
 
       disconnectedCallback() {
         this.info?.removeEventListener('variant:change', this.onVariant);
+        this.info?.removeEventListener('size:custom', this.onCustom);
         document.removeEventListener('click', this.onAppClick);
         this.ro?.disconnect();
       }
@@ -202,6 +212,9 @@
           }
           if (this.sizeNames.includes(name)) this.size = dims(value);
         });
+        // A custom size being typed or chosen hangs at that size
+        const custom = this.info?.querySelector('custom-size');
+        if (custom && custom.active && custom.dims) this.size = custom.dims;
         if (!this.size && variant && variant.options) {
           for (const value of variant.options) {
             const d = dims(value);
@@ -236,7 +249,8 @@
         return r >= 1 ? [long, long / r] : [long * r, long];
       }
 
-      // Draw the frame at a true scale: 1 cm of wood and 0.3 cm of gap, the print at 80% of the wall
+      // Draw the frame at a true scale: 1 cm of wood and 0.3 cm of gap, the print at 80% of the wall.
+      // On big sizes the wood is at least the Thinnest frame share of the painting's longer side.
       render() {
         const pad = getComputedStyle(this);
         const W = this.clientWidth;
@@ -247,8 +261,10 @@
         const none = this.wood === 'none';
         const phone = this.phone.matches;
         const room = phone ? 24 : 64;
-        const cm = Math.min((W - room) / (w + 2.6), (H - room) / (h + 2.6)) * (phone ? this.fillMobile : this.fill);
-        const face = none ? 0 : Math.max(2, cm);
+        const woodCm = none ? 1 : Math.max(1, this.frameMin * Math.max(w, h));
+        const edge = 2 * (woodCm + 0.3);
+        const cm = Math.min((W - room) / (w + edge), (H - room) / (h + edge)) * (phone ? this.fillMobile : this.fill);
+        const face = none ? 0 : Math.max(2, woodCm * cm);
         const gap = none ? 0 : Math.max(1.5, 0.3 * cm);
         const fullW = w * cm + (face + gap) * 2;
         const fullH = h * cm + (face + gap) * 2;
@@ -652,6 +668,7 @@
     { "type": "header", "content": "Sizes" },
     { "type": "range", "id": "wall_height", "label": "Wall height", "min": 60, "max": 150, "step": 5, "unit": "%", "default": 100 },
     { "type": "range", "id": "painting_size", "label": "Painting size on the wall", "min": 60, "max": 118, "step": 2, "unit": "%", "default": 100 },
+    { "type": "range", "id": "frame_min", "label": "Thinnest frame on the wall", "info": "Big sizes keep a frame at least this share of the painting's longer side. Small sizes keep their true 1 cm. 0: true scale at every size.", "min": 0, "max": 6, "step": 0.5, "unit": "%", "default": 2.5 },
     { "type": "header", "content": "Sizes on phones" },
     { "type": "range", "id": "wall_height_mobile", "label": "Wall height on phones", "min": 60, "max": 200, "step": 5, "unit": "%", "default": 120 },
     { "type": "range", "id": "painting_size_mobile", "label": "Painting size on the wall on phones", "min": 60, "max": 122, "step": 2, "unit": "%", "default": 114 },

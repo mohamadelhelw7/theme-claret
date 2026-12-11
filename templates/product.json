@@ -6,7 +6,7 @@
         "title": {
           "type": "folio-title",
           "settings": {
-            "size": 100,
+            "size": 80,
             "size_mobile": 75,
             "block_align": "center",
             "block_font": "default",
@@ -93,6 +93,7 @@
           "type": "hanging-kit",
           "settings": {
             "product": "no-nails-cling-hanger-2-pcs",
+            "note": "Hang without drilling or screws.",
             "size": 100,
             "block_align": "default",
             "block_font": "default",
@@ -214,6 +215,10 @@
         "sec_text_font": "default"
       }
     },
+    "1795968802e9e2c457": {
+      "type": "apps",
+      "settings": {}
+    },
     "recommendations": {
       "type": "product-recommendations",
       "settings": {
@@ -248,7 +253,7 @@
           "type": "_faq-item",
           "settings": {
             "question": "Can you make a custom size?",
-            "answer": "<p>Yes, we can make most artworks in a custom size. Our standard sizes are listed on each product page. If you need something different, message us on WhatsApp with the artwork name and the size you want, to chat click <a href=\"https://wa.me/whatsapp\" target=\"_blank\" rel=\"noopener\">here.</a></p>",
+            "answer": "<p>Yes, we can make most artworks in a custom size. Our standard sizes are listed on each product page. If you need something different, message us on WhatsApp with the artwork name and the size you want, to chat click <a href=\"https://wa.me/whatsapp\" target=\"_blank\">here.</a></p>",
             "open": false
           },
           "blocks": {}
@@ -257,7 +262,7 @@
           "type": "_faq-item",
           "settings": {
             "question": "Can I order a custom artwork?",
-            "answer": "<p>Yes, Send us your own image, photo, or idea, and we will print it on cotton canvas with the same quality as our other pieces. Message us on WhatsApp <a href=\"https://wa.me/whatsapp\" target=\"_blank\" rel=\"noopener\">here.</a></p>",
+            "answer": "<p>Yes, Send us your own image, photo, or idea, and we will print it on cotton canvas with the same quality as our other pieces. Message us on WhatsApp <a href=\"https://wa.link/pcy83s\" target=\"_blank\" title=\"WhatsApp\">here.</a></p>",
             "open": false
           },
           "blocks": {}
@@ -266,7 +271,7 @@
           "type": "_faq-item",
           "settings": {
             "question": "When will I get my order?",
-            "answer": "<p>Your order arrives in 5 to 7 working days after you place it. This includes the time we need to prepare your artwork, and the delivery itself.<br>Once your order ships, we will send you a message with your tracking details. Our courier will call you before they arrive, so please keep your phone nearby.</p>",
+            "answer": "<p>Your order arrives in 5 to 7 working days after you place it. This includes the time we need to prepare your artwork, and the delivery itself.<br/>Once your order ships, we will send you a message with your tracking details. Our courier will call you before they arrive, so please keep your phone nearby.</p>",
             "open": false
           },
           "blocks": {}
@@ -275,7 +280,7 @@
           "type": "_faq-item",
           "settings": {
             "question": "How much does shipping cost?",
-            "answer": "<p>Shipping costs 65 EGP.</p>",
+            "answer": "<p>We ship all over egypt for a flat small fee of 65 EGP</p>",
             "open": false
           },
           "blocks": {}
@@ -313,6 +318,7 @@
   "order": [
     "main",
     "hang",
+    "1795968802e9e2c457",
     "recommendations",
     "faq"
   ]

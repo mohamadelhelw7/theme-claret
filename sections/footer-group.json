@@ -5,35 +5,17 @@
     "footer": {
       "type": "claret-footer",
       "blocks": {
-        "menu_shop": {
-          "type": "_footer-menu",
-          "settings": {
-            "heading": "Shop",
-            "menu": "main-menu"
-          },
-          "blocks": {}
-        },
         "menu_help": {
           "type": "_footer-menu",
           "settings": {
-            "heading": "Help",
+            "heading": "Collections",
             "menu": "footer"
-          },
-          "blocks": {}
-        },
-        "follow": {
-          "type": "_footer-text",
-          "settings": {
-            "heading": "Follow",
-            "text": "<p><a href=\"https://www.instagram.com/artcellareg\">Instagram</a></p>"
           },
           "blocks": {}
         }
       },
       "block_order": [
-        "menu_shop",
-        "menu_help",
-        "follow"
+        "menu_help"
       ],
       "settings": {
         "color_scheme": "scheme-1",

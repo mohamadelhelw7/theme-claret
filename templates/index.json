@@ -247,6 +247,25 @@
         "sec_heading_font": "default",
         "sec_text_font": "default"
       }
+    },
+    "1795969041e3a9c16f": {
+      "type": "apps",
+      "settings": {}
+    },
+    "1795969046daf1f370": {
+      "type": "apps",
+      "blocks": {
+        "cwilltrustoo_reviews_review_widget_xMFxyc": {
+          "type": "shopify://apps/cwilltrustoo-reviews/blocks/review-widget/c8f15077-6475-4e86-ad06-b66038d5ba2c",
+          "settings": {
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "cwilltrustoo_reviews_review_widget_xMFxyc"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -257,6 +276,8 @@
     "promises",
     "collection",
     "newsletter",
-    "support"
+    "support",
+    "1795969041e3a9c16f",
+    "1795969046daf1f370"
   ]
 }

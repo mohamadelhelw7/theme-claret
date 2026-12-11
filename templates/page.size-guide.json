@@ -3,7 +3,17 @@
     "main": {
       "type": "main-page",
       "disabled": true,
-      "settings": {}
+      "settings": {
+        "color_scheme": "scheme-1",
+        "content_width": 760,
+        "padding_top": 0,
+        "padding_bottom": 24,
+        "size_heading": 100,
+        "size_text": 100,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
+      }
     },
     "guide": {
       "type": "wall-size-guide",
@@ -29,45 +39,20 @@
         "above_furniture": 20,
         "wall_lift": 8,
         "color_scheme": "scheme-1",
-        "wall_color": "#F1F1F0",
+        "wall_color": "#f1f1f0",
         "max_width": 1240,
+        "heading_size": 100,
+        "text_size": 100,
         "padding_top": 24,
-        "padding_bottom": 64
-      }
-    },
-    "support": {
-      "type": "customer-support",
-      "blocks": {
-        "whatsapp": {
-          "type": "_support-channel",
-          "settings": {
-            "channel": "whatsapp",
-            "title": "WhatsApp",
-            "text": "Questions about sizes, custom sizes or frames",
-            "link_label": "Chat now"
-          }
-        }
-      },
-      "block_order": [
-        "whatsapp"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "layout": "list",
-        "card_style": "plain",
-        "columns": 2,
-        "columns_mobile": "1",
-        "alignment": "start",
-        "heading": "Customer support",
-        "text": "<p>need help choosing the perfect size? looking for a custom size? want to argue about art? contact us.</p>",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "padding_bottom": 64,
+        "sec_text_align": "default",
+        "sec_heading_font": "default",
+        "sec_text_font": "default"
       }
     }
   },
   "order": [
     "main",
-    "guide",
-    "support"
+    "guide"
   ]
 }
