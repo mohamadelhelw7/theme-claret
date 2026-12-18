@@ -518,12 +518,15 @@
           if (this.active) this.requote(0);
         };
         this.info?.addEventListener('variant:change', this.onVariant);
-        // Add to bag, the sticky bar and Buy it now all go through here first
+        // Add to bag, the sticky bar and Buy it now all go through here first.
+        // Add to bag asks the page first (product:before-add); a form submit is kept for older theme scripts.
+        this.onBeforeAdd = (event) => this.beforeAdd(event, event.detail && event.detail.form);
         this.onSubmit = (event) => this.beforeAdd(event, event.target);
         this.onClick = (event) => {
           const button = event.target.closest && event.target.closest('[data-buy-now]');
           if (button) this.beforeAdd(event, button.closest('form'));
         };
+        document.addEventListener('product:before-add', this.onBeforeAdd);
         document.addEventListener('submit', this.onSubmit, true);
         document.addEventListener('click', this.onClick, true);
       }
@@ -532,6 +535,7 @@
         this.ready = false;
         clearTimeout(this.timer);
         this.info?.removeEventListener('variant:change', this.onVariant);
+        document.removeEventListener('product:before-add', this.onBeforeAdd);
         document.removeEventListener('submit', this.onSubmit, true);
         document.removeEventListener('click', this.onClick, true);
       }

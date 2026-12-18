@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.8.3
+- **Fixed: every add to cart was recorded twice** in Meta (and Google Ads). Shopify's pixels count a product form submit as an add to cart and count the cart request too, and Add to bag submitted its form before sending the request. Add to bag and the sticky bar now add straight from the click, without submitting the form, so each add is recorded once. Custom size hooks into the new add (product:before-add) and still swaps in its price and writes the size.
+
 ## 1.8.2
 - **Frames on big sizes no longer thin to a line** on the product page wall. The frame is drawn at true scale (1 cm of wood), which on a 100×140 painting came out about 2px. Big sizes now keep a frame at least 2.5% of the painting's longer side (about the same look as 30×40); small sizes are unchanged. Product section → **Thinnest frame on the wall** (0 to 6%, 0 for true scale).
 - **Custom size:** the painting on the wall hangs at the size being typed or chosen, instead of the last standard size.
